@@ -1,0 +1,5180 @@
+{
+ "version": 2,
+ "title": "MADRID LEYENDAS",
+ "subtitle": "Las Baldosas del Kilómetro Cero",
+ "heroes": {
+  "nico": {
+   "name": "Nico",
+   "cls": "Buscavidas",
+   "join": true,
+   "signature": "excelin|farolin|canita",
+   "skills": [
+    [
+     1,
+     "improvisar"
+    ],
+    [
+     4,
+     "tapita"
+    ],
+    [
+     9,
+     "labia"
+    ],
+    [
+     14,
+     "imitacion_barrio"
+    ],
+    [
+     18,
+     "cuentas_claras"
+    ]
+   ]
+  },
+  "beni": {
+   "name": "Beni",
+   "cls": "Portero",
+   "join": {
+    "flag": "starter"
+   },
+   "signature": "toxitarra",
+   "skills": [
+    [
+     1,
+     "placaje"
+    ],
+    [
+     5,
+     "abrazo"
+    ],
+    [
+     12,
+     "si_a_todo"
+    ]
+   ]
+  },
+  "leandro": {
+   "name": "Leandro",
+   "cls": "Inversor",
+   "join": {
+    "flag": "boss:rata_reina"
+   },
+   "signature": "monedin",
+   "skills": [
+    [
+     1,
+     "dividendo"
+    ],
+    [
+     3,
+     "ladrillazo"
+    ],
+    [
+     6,
+     "liquidez"
+    ],
+    [
+     15,
+     "cartera_blindada"
+    ]
+   ]
+  },
+  "soraya": {
+   "name": "Soraya",
+   "cls": "Trader",
+   "join": {
+    "flag": "boss:revisor_eterno"
+   },
+   "signature": "climatin",
+   "skills": [
+    [
+     1,
+     "alta_frecuencia"
+    ],
+    [
+     4,
+     "rebalanceo"
+    ],
+    [
+     10,
+     "sevillanas"
+    ]
+   ]
+  },
+  "vera": {
+   "name": "Vera",
+   "cls": "DJ",
+   "join": {
+    "flag": "boss:vecino_silencio"
+   },
+   "signature": "medusa",
+   "skills": [
+    [
+     1,
+     "temazo"
+    ],
+    [
+     4,
+     "bajo"
+    ],
+    [
+     7,
+     "fiesta"
+    ]
+   ]
+  },
+  "octavio": {
+   "name": "Octavio",
+   "cls": "Estratega",
+   "guest": true,
+   "join": {
+    "flag": "ch5:giro"
+   },
+   "leave": {
+    "flag": "boss:general_agenda"
+   },
+   "signature": "mimotirano",
+   "skills": [
+    [
+     1,
+     "alinear"
+    ],
+    [
+     1,
+     "decreto_inverso"
+    ]
+   ]
+  },
+  "fermin": {
+   "name": "Fermín",
+   "cls": "Fisio",
+   "join": {
+    "flag": "boss:almirante"
+   },
+   "signature": "escamarron",
+   "skills": [
+    [
+     1,
+     "masaje"
+    ],
+    [
+     1,
+     "llave_fisio"
+    ],
+    [
+     8,
+     "libreta_favores"
+    ]
+   ]
+  },
+  "teo": {
+   "name": "Teo",
+   "cls": "Arquitecto",
+   "join": {
+    "flag": "boss:coronel_monzon"
+   },
+   "signature": "murallon",
+   "skills": [
+    [
+     1,
+     "muro"
+    ],
+    [
+     1,
+     "chapuza_genial"
+    ],
+    [
+     6,
+     "villa"
+    ]
+   ]
+  },
+  "hugo": {
+   "name": "Hugo",
+   "cls": "Ejecutivo",
+   "join": {
+    "flag": "ch9:hugo_improvisa"
+   },
+   "signature": "polilla",
+   "skills": [
+    [
+     1,
+     "humo"
+    ],
+    [
+     1,
+     "informe_impecable"
+    ],
+    [
+     1,
+     "mejor"
+    ]
+   ]
+  },
+  "lola": {
+   "name": "Lola",
+   "cls": "Programador",
+   "join": {
+    "flag": "ch4:lola"
+   },
+   "signature": "bugcito",
+   "skills": []
+  }
+ },
+ "skillsNew": {
+  "imitacion_barrio": {
+   "name": "Imitación de Barrio",
+   "mp": 6,
+   "kind": "special",
+   "target": "self",
+   "type": "RED",
+   "desc": "Copia la mejor habilidad del grupo… y le pone su toque de barrio."
+  },
+  "cuentas_claras": {
+   "name": "Cuentas Claras",
+   "mp": 9,
+   "kind": "special",
+   "target": "all",
+   "type": "PAPEL",
+   "desc": "La dolorosa: reparte el daño recibido entre todos los enemigos."
+  },
+  "si_a_todo": {
+   "name": "Sí a todo",
+   "mp": 5,
+   "kind": "buff",
+   "target": "allies",
+   "type": "MÚSCULO",
+   "desc": "Atrae todos los golpes del turno. No sabe decir que no."
+  },
+  "cartera_blindada": {
+   "name": "Cartera blindada",
+   "mp": 6,
+   "kind": "buff",
+   "target": "self",
+   "type": "MÚSCULO",
+   "desc": "Ataque y defensa arriba. «Cartera blindada, socio. Que vengan los gastos.»"
+  },
+  "alta_frecuencia": {
+   "name": "Alta frecuencia",
+   "mp": 3,
+   "kind": "dmg",
+   "target": "one",
+   "mult": 0.7,
+   "hits": 3,
+   "type": "RED",
+   "desc": "Tres operaciones en lo que tú parpadeas."
+  },
+  "rebalanceo": {
+   "name": "Rebalanceo",
+   "mp": 5,
+   "kind": "special",
+   "target": "all",
+   "type": "PAPEL",
+   "desc": "Reordena los turnos: tu grupo actúa primero."
+  },
+  "sevillanas": {
+   "name": "Sevillanas",
+   "mp": 7,
+   "kind": "debuff",
+   "target": "all",
+   "type": "CASTIZO",
+   "desc": "Confunde a los enemigos con cuatro palos seguidos."
+  },
+  "alinear": {
+   "name": "Alinear",
+   "mp": 4,
+   "kind": "buff",
+   "target": "allies",
+   "type": "ESPECTRO",
+   "desc": "Todo en su sitio: defensa arriba al grupo."
+  },
+  "decreto_inverso": {
+   "name": "Decreto inverso",
+   "mp": 6,
+   "kind": "debuff",
+   "target": "one",
+   "type": "ESPECTRO",
+   "desc": "Anula la próxima acción del enemigo."
+  },
+  "masaje": {
+   "name": "Masaje descontracturante",
+   "mp": 3,
+   "kind": "heal",
+   "target": "ally",
+   "power": 28,
+   "type": "MÚSCULO",
+   "desc": "Cura y quita parálisis."
+  },
+  "llave_fisio": {
+   "name": "Llave de fisio",
+   "mp": 4,
+   "kind": "dmg",
+   "target": "one",
+   "mult": 1.7,
+   "type": "MÚSCULO",
+   "desc": "Sabe exactamente dónde duele."
+  },
+  "libreta_favores": {
+   "name": "Libreta de favores",
+   "mp": 8,
+   "kind": "special",
+   "target": "all",
+   "type": "PAPEL",
+   "desc": "Cobra un 10 % de interés: daño según los turnos que el enemigo lleve sin atacar."
+  },
+  "muro": {
+   "name": "Muro de carga",
+   "mp": 4,
+   "kind": "buff",
+   "target": "allies",
+   "type": "LADRILLO",
+   "desc": "Levanta un muro: defensa arriba a todos."
+  },
+  "chapuza_genial": {
+   "name": "Chapuza genial",
+   "mp": 5,
+   "kind": "dmg",
+   "target": "one",
+   "mult": 2.2,
+   "selfDef": -1,
+   "type": "MÚSCULO",
+   "desc": "No le deja hacer las cosas bien, y le sale genial."
+  },
+  "villa": {
+   "name": "Obra terminada (casi)",
+   "mp": 10,
+   "kind": "heal",
+   "target": "allies",
+   "power": 35,
+   "type": "LADRILLO",
+   "desc": "Cura a todos. Le falta pintar."
+  },
+  "humo": {
+   "name": "Cortina de humo",
+   "mp": 4,
+   "kind": "debuff",
+   "target": "all",
+   "type": "HUMO",
+   "desc": "Baja la precisión de todos los enemigos."
+  },
+  "informe_impecable": {
+   "name": "Informe impecable",
+   "mp": 6,
+   "kind": "special",
+   "target": "one",
+   "type": "PAPEL",
+   "desc": "Analiza al enemigo: el próximo golpe del grupo es crítico."
+  },
+  "mejor": {
+   "name": "Visto.",
+   "mp": 0,
+   "kind": "buff",
+   "target": "self",
+   "type": "CASTIZO",
+   "desc": "Una palabra. Ataque arriba."
+  }
+ },
+ "keyItems": {
+  "llave_portal": {
+   "name": "Llave del Portal"
+  },
+  "baldosa_1": {
+   "name": "Baldosa I · del Barrio"
+  },
+  "baldosa_2": {
+   "name": "Baldosa II · del Andén"
+  },
+  "baldosa_3": {
+   "name": "Baldosa III · de la Noche"
+  },
+  "baldosa_4": {
+   "name": "Baldosa IV · del Pueblo"
+  },
+  "baldosa_5": {
+   "name": "Baldosa V · del Mar"
+  },
+  "baldosa_6": {
+   "name": "Baldosa VI · de la Isla"
+  },
+  "bonometro": {
+   "name": "Bonometro"
+  },
+  "ron_legendario": {
+   "name": "Orujo Legendario"
+  },
+  "pijama": {
+   "name": "Pijama de invierno"
+  },
+  "acta": {
+   "name": "Acta de Alba"
+  },
+  "plano_palacio": {
+   "name": "Plano del Palacio (revisado 3 veces)"
+  },
+  "agenda_octavio": {
+   "name": "Agenda de Octavio"
+  },
+  "carnet": {
+   "name": "Carnet"
+  },
+  "llaves_panda_dorado": {
+   "name": "Llaves del Panda Dorado"
+  },
+  "inmobarco": {
+   "name": "Barcaza"
+  },
+  "vuelo": {
+   "name": "Vuelo Low-Cost"
+  },
+  "planos_villa": {
+   "name": "Planos de la Villa"
+  },
+  "recibo_pagado": {
+   "name": "Recibo Pagado"
+  },
+  "baldosa_cero": {
+   "name": "Baldosa Cero"
+  }
+ },
+ "vehicles": {
+  "metro": {
+   "name": "Bonometro",
+   "unlock": {
+    "keyItem": "bonometro"
+   },
+   "travel": "metro",
+   "desc": "Viaje rápido entre estaciones visitadas."
+  },
+  "furgo": {
+   "name": "La Furgo",
+   "unlock": {
+    "flag": "veh:furgo"
+   },
+   "travel": "road",
+   "desc": "Carretera a provincias. Guarda a los héroes de reserva."
+  },
+  "panda_dorado": {
+   "name": "El Panda Dorado",
+   "unlock": {
+    "all": [
+     {
+      "keyItem": "carnet"
+     },
+     {
+      "keyItem": "llaves_panda_dorado"
+     }
+    ]
+   },
+   "travel": "road_fast",
+   "desc": "El coche de Hugo. Viaje rápido entre regiones."
+  },
+  "inmobarco": {
+   "name": "Barcaza",
+   "unlock": {
+    "keyItem": "inmobarco"
+   },
+   "travel": "sea",
+   "desc": "Mar, costa y aeropuerto."
+  },
+  "vuelo": {
+   "name": "Vuelo Low-Cost",
+   "unlock": {
+    "keyItem": "vuelo"
+   },
+   "travel": "air",
+   "desc": "Madrid ⇄ Bali."
+  },
+  "moto": {
+   "name": "Moto de alquiler",
+   "unlock": {
+    "flag": "veh:moto"
+   },
+   "travel": "island",
+   "desc": "Solo dentro de Bali. Parada cada 40-50 minutos."
+  }
+ },
+ "zones": {
+  "casa": {
+   "name": "Piso de Calle del Ladrillo 7",
+   "chapter": 0,
+   "kind": "town",
+   "access": true,
+   "mapHint": "mapa casa existente"
+  },
+  "trastero": {
+   "name": "Trastero y azotea",
+   "chapter": 0,
+   "kind": "dungeon",
+   "access": {
+    "flag": "talk:hugo_casa"
+   },
+   "mapHint": "nuevo, 2 plantas"
+  },
+  "tetuan": {
+   "name": "Tetuán · Mercado de Maravillas",
+   "chapter": 1,
+   "kind": "town",
+   "access": {
+    "keyItem": "llave_portal"
+   },
+   "mapHint": "reusar tetuan"
+  },
+  "cloacas": {
+   "name": "Cloacas del Canal",
+   "chapter": 1,
+   "kind": "dungeon",
+   "access": {
+    "flag": "talk:leandro_lonja"
+   },
+   "mapHint": "nuevo, cloaca"
+  },
+  "chamberi": {
+   "name": "Chamberí · Plaza de Olavide",
+   "chapter": 2,
+   "kind": "hub",
+   "access": {
+    "flag": "ch1:casero_pagado"
+   },
+   "mapHint": "reusar chamberi"
+  },
+  "estacion_fantasma": {
+   "name": "Estación Fantasma de Chamberí",
+   "chapter": 2,
+   "kind": "dungeon",
+   "access": {
+    "flag": "talk:soraya_banco"
+   },
+   "mapHint": "reusar gym_julian (station)"
+  },
+  "lavapies": {
+   "name": "Malasaña → Lavapiés",
+   "chapter": 3,
+   "kind": "town",
+   "access": {
+    "keyItem": "bonometro"
+   },
+   "mapHint": "reusar lavapies"
+  },
+  "sala_sotano": {
+   "name": "Sala del Sótano",
+   "chapter": 3,
+   "kind": "dungeon",
+   "access": {
+    "flag": "q:instrumentos_done"
+   },
+   "mapHint": "nuevo, interior club"
+  },
+  "carretera": {
+   "name": "Carretera de provincias",
+   "chapter": 4,
+   "kind": "field",
+   "access": {
+    "flag": "veh:furgo"
+   },
+   "mapHint": "campo abierto"
+  },
+  "penafria": {
+   "name": "Valdecaldera · Peña Los Cucharones",
+   "chapter": 4,
+   "kind": "town",
+   "access": {
+    "all": [
+     {
+      "flag": "veh:furgo"
+     },
+     {
+      "keyItem": "ron_legendario"
+     }
+    ]
+   },
+   "mapHint": "pueblo castellano"
+  },
+  "escuelas": {
+   "name": "El Colegio Viejo",
+   "chapter": 4,
+   "kind": "dungeon",
+   "access": {
+    "flag": "q:peña_reunida"
+   },
+   "mapHint": "escuela encantada, 3 plantas"
+  },
+  "sol": {
+   "name": "Sol · Gran Vía",
+   "chapter": 5,
+   "kind": "town",
+   "access": {
+    "any": [
+     {
+      "keyItem": "baldosa_4"
+     },
+     {
+      "flag": "boss:presupuesto"
+     }
+    ]
+   },
+   "mapHint": "reusar sol"
+  },
+  "palacio": {
+   "name": "Palacio Real ocupado",
+   "chapter": 5,
+   "kind": "dungeon",
+   "access": {
+    "keyItem": "acta"
+   },
+   "mapHint": "reusar palacio + gym_octavio (sala del trono)"
+  },
+  "salamanca": {
+   "name": "Salamanca",
+   "chapter": 6,
+   "kind": "town",
+   "access": {
+    "flag": "ch5:giro"
+   },
+   "mapHint": "ciudad universitaria"
+  },
+  "bazar": {
+   "name": "Bazar Familiar de la carretera",
+   "chapter": 6,
+   "kind": "dungeon",
+   "access": {
+    "flag": "ch5:giro"
+   },
+   "mapHint": "tienda-mazmorra pequeña"
+  },
+  "catacumbas": {
+   "name": "Catacumbas del Examen",
+   "chapter": 6,
+   "kind": "dungeon",
+   "access": {
+    "flag": "boss:elias_madre"
+   },
+   "mapHint": "laberinto de preguntas"
+  },
+  "torrevieja": {
+   "name": "Torrevieja",
+   "chapter": 7,
+   "kind": "town",
+   "access": {
+    "all": [
+     {
+      "keyItem": "carnet"
+     },
+     {
+      "keyItem": "llaves_panda_dorado"
+     }
+    ]
+   },
+   "mapHint": "costa, salinas, casino"
+  },
+  "casino": {
+   "name": "Casino de Torrevieja",
+   "chapter": 7,
+   "kind": "town",
+   "access": {
+    "flag": "beat:tanis"
+   },
+   "mapHint": "interior"
+  },
+  "laguna": {
+   "name": "Laguna Rosa y Barco Hundido",
+   "chapter": 7,
+   "kind": "dungeon",
+   "access": {
+    "flag": "boss:rodolfo"
+   },
+   "mapHint": "salinas + barco"
+  },
+  "bali": {
+   "name": "Bali · Aldea de las Villas",
+   "chapter": 8,
+   "kind": "town",
+   "access": {
+    "keyItem": "vuelo"
+   },
+   "mapHint": "villas a medio hacer, arrozales"
+  },
+  "arrecife": {
+   "name": "Arrecife del Ciervo",
+   "chapter": 8,
+   "kind": "dungeon",
+   "access": {
+    "flag": "veh:moto"
+   },
+   "mapHint": "submarino, turnos con aire"
+  },
+  "templo_monos": {
+   "name": "Templo de los Monos",
+   "chapter": 8,
+   "kind": "dungeon",
+   "access": {
+    "flag": "boss:arrecife_done"
+   },
+   "mapHint": "acantilado"
+  },
+  "torre": {
+   "name": "Torre del Calendario",
+   "chapter": 9,
+   "kind": "dungeon",
+   "access": {
+    "keyItem": "baldosa_cero"
+   },
+   "mapHint": "12 plantas, una por mes"
+  },
+  "usera": {
+   "name": "Usera · Puerta de Oriente",
+   "chapter": 2,
+   "kind": "town",
+   "access": {
+    "keyItem": "bonometro"
+   },
+   "mapHint": "opcional"
+  },
+  "retiro": {
+   "name": "Parque del Retiro",
+   "chapter": 2,
+   "kind": "field",
+   "access": {
+    "keyItem": "bonometro"
+   },
+   "mapHint": "opcional, reusar retiro"
+  },
+  "moncloa": {
+   "name": "Moncloa · Ciudad Universitaria",
+   "chapter": 3,
+   "kind": "field",
+   "access": {
+    "keyItem": "bonometro"
+   },
+   "mapHint": "opcional, reusar moncloa"
+  },
+  "barrio_salamanca": {
+   "name": "Barrio de Salamanca",
+   "chapter": 3,
+   "kind": "town",
+   "access": {
+    "keyItem": "bonometro"
+   },
+   "mapHint": "opcional, reusar salamanca"
+  }
+ },
+ "chapters": [
+  {
+   "id": "prologo",
+   "title": "Día 1",
+   "zones": [
+    "casa",
+    "trastero"
+   ],
+   "start": true,
+   "end": "boss:okupa",
+   "summary": "Eliges el bicho del piso, Hugo te reta a un combate que se puede perder y la baldosa del portal se agrieta."
+  },
+  {
+   "id": "ch1",
+   "title": "El Mercado congelado",
+   "zones": [
+    "tetuan",
+    "cloacas"
+   ],
+   "start": {
+    "flag": "boss:okupa"
+   },
+   "end": "ch1:casero_pagado",
+   "summary": "Leandro, la Rata Reina, Baldosa I."
+  },
+  {
+   "id": "ch2",
+   "title": "Plaza de Olavide",
+   "zones": [
+    "chamberi",
+    "estacion_fantasma"
+   ],
+   "start": {
+    "flag": "ch1:casero_pagado"
+   },
+   "end": "boss:revisor_eterno",
+   "summary": "Soraya; Julián «El Gorrón» y el Revisor Eterno; Baldosa II y Bonometro."
+  },
+  {
+   "id": "ch3",
+   "title": "Silencio a las diez",
+   "zones": [
+    "lavapies",
+    "sala_sotano"
+   ],
+   "start": {
+    "keyItem": "bonometro"
+   },
+   "end": "boss:vecino_silencio",
+   "summary": "Vera y Saúl, el Vecino del Silencio, Baldosa III."
+  },
+  {
+   "id": "ch4",
+   "title": "La Peña Los Cucharones",
+   "zones": [
+    "carretera",
+    "penafria",
+    "escuelas"
+   ],
+   "start": {
+    "flag": "boss:vecino_silencio"
+   },
+   "end": "boss:presupuesto",
+   "summary": "La Furgo, el peaje del Patriarca, el Presupuesto Infinito, Baldosa IV."
+  },
+  {
+   "id": "ch5",
+   "title": "El Orden Perfecto",
+   "zones": [
+    "sol",
+    "palacio"
+   ],
+   "start": {
+    "flag": "boss:presupuesto"
+   },
+   "end": "ch5:giro",
+   "summary": "Acta de Alba; Ariel; Octavio; EL GIRO: el Comandante roba las 4 baldosas y despierta el Día Uno."
+  },
+  {
+   "id": "ch6",
+   "title": "El Examen Teórico",
+   "zones": [
+    "salamanca",
+    "bazar",
+    "catacumbas"
+   ],
+   "start": {
+    "flag": "ch5:giro"
+   },
+   "end": "boss:general_agenda",
+   "summary": "Elías y su Madre, Bruno, el Conferencias, el Tío; General Agenda; Carnet, Panda Dorado, Baldosas I-II."
+  },
+  {
+   "id": "ch7",
+   "title": "Las Barcazas",
+   "zones": [
+    "torrevieja",
+    "casino",
+    "laguna"
+   ],
+   "start": {
+    "flag": "boss:general_agenda"
+   },
+   "end": "boss:almirante",
+   "summary": "Tanis, Rodolfo, Fermín; Almirante Penalización; Barcaza, Baldosas III y V."
+  },
+  {
+   "id": "ch8",
+   "title": "Monzón y villas",
+   "zones": [
+    "bali",
+    "arrecife",
+    "templo_monos"
+   ],
+   "start": {
+    "flag": "boss:almirante"
+   },
+   "end": "boss:coronel_monzon",
+   "summary": "Teo y Mauro; moto; Coronel Monzón; Baldosas IV y VI."
+  },
+  {
+   "id": "ch9",
+   "title": "La Torre del Calendario",
+   "zones": [
+    "sol",
+    "torre"
+   ],
+   "start": {
+    "flag": "boss:coronel_monzon"
+   },
+   "end": "boss:dia_uno_2",
+   "summary": "Don Anselmo es el Guardián; Baldosa Cero; Hugo se une; Comandante; El Día Uno."
+  }
+ ],
+ "quests": {
+  "q_portal": {
+   "title": "La grieta del portal",
+   "giver": "anselmo",
+   "main": true,
+   "steps": [
+    {
+     "id": "baja",
+     "text": "Baja al trastero",
+     "done": {
+      "flag": "enter:trastero"
+     }
+    },
+    {
+     "id": "okupa",
+     "text": "Echa al Okupa del Trastero",
+     "done": {
+      "flag": "boss:okupa"
+     }
+    }
+   ],
+   "reward": {
+    "keyItem": "llave_portal"
+   },
+   "chapter": 0
+  },
+  "q_mercado": {
+   "title": "El Mercado congelado",
+   "giver": "leandro_lonja",
+   "main": true,
+   "steps": [
+    {
+     "id": "cloacas",
+     "text": "Entra en las Cloacas del Canal",
+     "done": {
+      "flag": "enter:cloacas"
+     }
+    },
+    {
+     "id": "reina",
+     "text": "Derrota a la Rata Reina",
+     "done": {
+      "flag": "boss:rata_reina"
+     }
+    },
+    {
+     "id": "casero",
+     "text": "Demuestra liquidez a Don Anselmo",
+     "done": {
+      "flag": "ch1:casero_pagado"
+     }
+    }
+   ],
+   "reward": {
+    "keyItem": "baldosa_1",
+    "join": "leandro"
+   },
+   "chapter": 1
+  },
+  "q_olavide": {
+   "title": "Olavide sin terrazas",
+   "giver": "soraya_banco",
+   "main": true,
+   "steps": [
+    {
+     "id": "estacion",
+     "text": "Baja a la Estación Fantasma",
+     "done": {
+      "flag": "enter:estacion_fantasma"
+     }
+    },
+    {
+     "id": "rata",
+     "text": "Para a Julián",
+     "done": {
+      "flag": "boss:julian"
+     }
+    },
+    {
+     "id": "revisor",
+     "text": "Derrota al Revisor Eterno",
+     "done": {
+      "flag": "boss:revisor_eterno"
+     }
+    }
+   ],
+   "reward": {
+    "keyItems": [
+     "baldosa_2",
+     "bonometro"
+    ],
+    "join": "soraya"
+   },
+   "chapter": 2
+  },
+  "q_instrumentos": {
+   "title": "Tres instrumentos",
+   "giver": "vera_portal",
+   "main": true,
+   "steps": [
+    {
+     "id": "guitarra",
+     "text": "Guitarra de Beni (Malasaña)",
+     "done": {
+      "flag": "beat:recluta_guitarra"
+     }
+    },
+    {
+     "id": "altavoz",
+     "text": "Altavoz de Vera (Lavapiés)",
+     "done": {
+      "flag": "beat:recluta_altavoz"
+     }
+    },
+    {
+     "id": "trompeta",
+     "text": "Trompeta de la charanga (junto a la Nave de Saúl)",
+     "done": {
+      "flag": "beat:recluta_trompeta"
+     }
+    }
+   ],
+   "reward": {
+    "flag": "q:instrumentos_done"
+   },
+   "chapter": 3
+  },
+  "q_noche": {
+   "title": "Silencio a las diez",
+   "giver": "saul_nave",
+   "main": true,
+   "steps": [
+    {
+     "id": "sala",
+     "text": "Entra en la Sala del Sótano",
+     "done": {
+      "flag": "enter:sala_sotano"
+     }
+    },
+    {
+     "id": "vecino",
+     "text": "Derrota al Vecino del Silencio",
+     "done": {
+      "flag": "boss:vecino_silencio"
+     }
+    }
+   ],
+   "reward": {
+    "keyItem": "baldosa_3",
+    "join": "vera",
+    "flag": "veh:furgo"
+   },
+   "chapter": 3
+  },
+  "q_peaje": {
+   "title": "El peaje del Patriarca",
+   "giver": "patriarca",
+   "main": true,
+   "steps": [
+    {
+     "id": "ron",
+     "text": "Consigue el Orujo Legendario",
+     "done": {
+      "keyItem": "ron_legendario"
+     }
+    },
+    {
+     "id": "pijama",
+     "text": "Lleva pijama de invierno",
+     "done": {
+      "keyItem": "pijama"
+     }
+    }
+   ],
+   "reward": {
+    "flag": "ch4:peaje"
+   },
+   "chapter": 4
+  },
+  "q_peña": {
+   "title": "La Peña Los Cucharones",
+   "giver": "peña_lista",
+   "main": true,
+   "steps": [
+    {
+     "id": "lista",
+     "text": "Apunta a 12 en la lista de la comida",
+     "done": {
+      "flag": "q:peña_reunida"
+     }
+    },
+    {
+     "id": "material",
+     "text": "Trae el material del almacén",
+     "done": {
+      "flag": "got:material"
+     }
+    },
+    {
+     "id": "escuelas",
+     "text": "Derrota al Presupuesto Infinito",
+     "done": {
+      "flag": "boss:presupuesto"
+     }
+    }
+   ],
+   "reward": {
+    "keyItem": "baldosa_4"
+   },
+   "chapter": 4
+  },
+  "q_palacio": {
+   "title": "El Orden Perfecto",
+   "giver": "alba_notaria",
+   "main": true,
+   "steps": [
+    {
+     "id": "acta",
+     "text": "Consigue el Acta de Alba",
+     "done": {
+      "keyItem": "acta"
+     }
+    },
+    {
+     "id": "ariel",
+     "text": "Supera la revisión de Ariel",
+     "done": {
+      "flag": "boss:ariel"
+     }
+    },
+    {
+     "id": "octavio",
+     "text": "Enfréntate a Octavio",
+     "done": {
+      "flag": "boss:octavio"
+     }
+    }
+   ],
+   "reward": {
+    "flag": "ch5:giro"
+   },
+   "chapter": 5
+  },
+  "q_carnet": {
+   "title": "El examen teórico",
+   "giver": "tio_autoescuela",
+   "main": true,
+   "steps": [
+    {
+     "id": "bazar",
+     "text": "Libera el Bazar Familiar",
+     "done": {
+      "flag": "boss:elias_madre"
+     }
+    },
+    {
+     "id": "test",
+     "text": "Aprueba el test teórico (10 preguntas)",
+     "done": {
+      "flag": "q:test_ok"
+     }
+    },
+    {
+     "id": "agenda",
+     "text": "Derrota al General Agenda",
+     "done": {
+      "flag": "boss:general_agenda"
+     }
+    }
+   ],
+   "reward": {
+    "keyItems": [
+     "carnet",
+     "llaves_panda_dorado",
+     "baldosa_1",
+     "baldosa_2"
+    ]
+   },
+   "chapter": 6
+  },
+  "q_inmobarcos": {
+   "title": "Las Barcazas",
+   "giver": "fermin_puerto",
+   "main": true,
+   "steps": [
+    {
+     "id": "tanis",
+     "text": "Demuéstrale a Tanis que eres duro",
+     "done": {
+      "flag": "beat:tanis"
+     }
+    },
+    {
+     "id": "rodolfo",
+     "text": "Gánale la partida a Rodolfo",
+     "done": {
+      "flag": "boss:rodolfo"
+     }
+    },
+    {
+     "id": "cuentas",
+     "text": "Cuadra el bote del barco entre 20",
+     "done": {
+      "flag": "q:bote_ok"
+     }
+    },
+    {
+     "id": "almirante",
+     "text": "Derrota al Almirante Penalización",
+     "done": {
+      "flag": "boss:almirante"
+     }
+    }
+   ],
+   "reward": {
+    "keyItems": [
+     "inmobarco",
+     "baldosa_3",
+     "baldosa_5",
+     "vuelo"
+    ],
+    "join": "fermin"
+   },
+   "chapter": 7
+  },
+  "q_villas": {
+   "title": "Monzón y villas",
+   "giver": "mauro_villa",
+   "main": true,
+   "steps": [
+    {
+     "id": "moto",
+     "text": "Alquila la moto",
+     "done": {
+      "flag": "veh:moto"
+     }
+    },
+    {
+     "id": "arrecife",
+     "text": "Atraviesa el Arrecife del Ciervo",
+     "done": {
+      "flag": "boss:arrecife_done"
+     }
+    },
+    {
+     "id": "monzon",
+     "text": "Derrota al Coronel Monzón",
+     "done": {
+      "flag": "boss:coronel_monzon"
+     }
+    }
+   ],
+   "reward": {
+    "keyItems": [
+     "baldosa_4",
+     "baldosa_6"
+    ],
+    "join": "teo"
+   },
+   "chapter": 8
+  },
+  "q_torre": {
+   "title": "La Torre del Calendario",
+   "giver": "anselmo_guardian",
+   "main": true,
+   "steps": [
+    {
+     "id": "recibo",
+     "text": "Recibe el Recibo Pagado",
+     "done": {
+      "keyItem": "recibo_pagado"
+     }
+    },
+    {
+     "id": "torre",
+     "text": "Sube la Torre",
+     "done": {
+      "flag": "enter:torre_12"
+     }
+    },
+    {
+     "id": "comandante",
+     "text": "Derrota al Comandante",
+     "done": {
+      "flag": "boss:comandante"
+     }
+    },
+    {
+     "id": "dia_uno",
+     "text": "Derrota al Día Uno",
+     "done": {
+      "flag": "boss:dia_uno_2"
+     }
+    }
+   ],
+   "reward": {
+    "flag": "fin"
+   },
+   "chapter": 9
+  },
+  "sq_40hab": {
+   "title": "40 firmas en 10 días",
+   "giver": "gael",
+   "main": false,
+   "steps": [
+    {
+     "id": "cuenta",
+     "text": "Ayuda o recluta a 40 vecinos o bichos",
+     "done": {
+      "flag": "count:vecinos>=40"
+     }
+    }
+   ],
+   "reward": {
+    "item": "llavero_maestro"
+   }
+  },
+  "sq_cadena": {
+   "title": "Cadena de Favores",
+   "giver": "cadena_favores",
+   "main": false,
+   "steps": [
+    {
+     "id": "t1",
+     "text": "Dorsal de carrera → Ivo",
+     "done": {
+      "flag": "cadena:1"
+     }
+    },
+    {
+     "id": "t2",
+     "text": "Zapatillas → Saúl",
+     "done": {
+      "flag": "cadena:2"
+     }
+    },
+    {
+     "id": "t3",
+     "text": "Barril → Músico callejero",
+     "done": {
+      "flag": "cadena:3"
+     }
+    },
+    {
+     "id": "t4",
+     "text": "Vinilo → Mei",
+     "done": {
+      "flag": "cadena:4"
+     }
+    },
+    {
+     "id": "t5",
+     "text": "Carta de piratas → Jun",
+     "done": {
+      "flag": "cadena:5"
+     }
+    },
+    {
+     "id": "t6",
+     "text": "Entrada dorada → Rufo",
+     "done": {
+      "flag": "cadena:6"
+     }
+    },
+    {
+     "id": "t7",
+     "text": "Póliza → Elías",
+     "done": {
+      "flag": "cadena:7"
+     }
+    },
+    {
+     "id": "t8",
+     "text": "Orujo Legendario",
+     "done": {
+      "flag": "cadena:8"
+     }
+    }
+   ],
+   "reward": {
+    "keyItem": "ron_legendario",
+    "item": "pase_vip"
+   }
+  },
+  "sq_cartas": {
+   "title": "Cartas de piratas",
+   "giver": "mei",
+   "main": false,
+   "steps": [
+    {
+     "id": "r1",
+     "text": "Ronda 1",
+     "done": {
+      "flag": "cartas:1"
+     }
+    },
+    {
+     "id": "r2",
+     "text": "Ronda 2",
+     "done": {
+      "flag": "cartas:2"
+     }
+    },
+    {
+     "id": "r3",
+     "text": "Ronda 3 sin que te timen",
+     "done": {
+      "flag": "cartas:3"
+     }
+    }
+   ],
+   "reward": {
+    "item": "as_manga"
+   }
+  },
+  "sq_taquilla": {
+   "title": "La Taquilla Imposible",
+   "giver": "jun",
+   "main": false,
+   "steps": [
+    {
+     "id": "hora",
+     "text": "Llega a la taquilla en el ciclo correcto (7 días antes, a las 8:00)",
+     "done": {
+      "flag": "taquilla:ok"
+     }
+    }
+   ],
+   "reward": {
+    "item": "abanico_jade"
+   }
+  },
+  "sq_carrera": {
+   "title": "La carrera del sábado",
+   "giver": "ivo",
+   "main": false,
+   "steps": [
+    {
+     "id": "gana",
+     "text": "Gana la carrera del Retiro",
+     "done": {
+      "flag": "beat:carrera"
+     }
+    }
+   ],
+   "reward": {
+    "item": "zapatillas_rotatorias"
+   }
+  },
+  "sq_revision": {
+   "title": "Revisión",
+   "giver": "ariel_moncloa",
+   "main": false,
+   "steps": [
+    {
+     "id": "1",
+     "text": "Entrega el documento",
+     "done": {
+      "flag": "rev:1"
+     }
+    },
+    {
+     "id": "2",
+     "text": "Entrégalo otra vez",
+     "done": {
+      "flag": "rev:2"
+     }
+    },
+    {
+     "id": "3",
+     "text": "Y otra",
+     "done": {
+      "flag": "rev:3"
+     }
+    }
+   ],
+   "reward": {
+    "item": "gafas_revision"
+   }
+  },
+  "sq_nave": {
+   "title": "Los barriles de Saúl",
+   "giver": "saul_nave",
+   "main": false,
+   "steps": [
+    {
+     "id": "barriles",
+     "text": "Recupera 3 barriles",
+     "done": {
+      "flag": "count:barriles>=3"
+     }
+    }
+   ],
+   "reward": {
+    "item": "cana_infinita"
+   }
+  },
+  "sq_seguro": {
+   "title": "El seguro de Rufo",
+   "giver": "rufo",
+   "main": false,
+   "steps": [
+    {
+     "id": "compra",
+     "text": "Acepta la póliza de Rufo",
+     "done": {
+      "flag": "got:rufo"
+     }
+    }
+   ],
+   "reward": {
+    "gold": 300
+   }
+  },
+  "sq_leyenda": {
+   "title": "La leyenda del chiringuito",
+   "giver": "leandro_bar",
+   "main": false,
+   "steps": [
+    {
+     "id": "escucha",
+     "text": "Escucha la historia entera",
+     "done": {
+      "flag": "talk:leandro_bar"
+     }
+    }
+   ],
+   "reward": {
+    "title": "El Visionario"
+   }
+  },
+  "sq_gorron": {
+   "title": "Dale de comer al Gorrón",
+   "giver": "julian",
+   "main": false,
+   "steps": [
+    {
+     "id": "c",
+     "text": "Dale comida a Julián en 7 capítulos",
+     "done": {
+      "flag": "count:rata>=7"
+     }
+    }
+   ],
+   "reward": {
+    "item": "tupper",
+    "gold": 500
+   }
+  },
+  "sq_bali_planos": {
+   "title": "Los planos de la villa",
+   "giver": "teo_obra",
+   "main": false,
+   "steps": [
+    {
+     "id": "p",
+     "text": "Reúne 5 planos",
+     "done": {
+      "flag": "count:planos>=5"
+     }
+    }
+   ],
+   "reward": {
+    "item": "martillo_arquitecto"
+   }
+  },
+  "sq_pijama": {
+   "title": "Pijamas para la peña",
+   "giver": "patriarca",
+   "main": false,
+   "steps": [
+    {
+     "id": "p",
+     "text": "Reparte 6 pijamas",
+     "done": {
+      "flag": "count:pijamas>=6"
+     }
+    }
+   ],
+   "reward": {
+    "item": "pijama_legendario"
+   }
+  }
+ },
+ "bosses": {
+  "okupa": {
+   "name": "Okupa del Trastero",
+   "zone": "trastero",
+   "lvl": 6,
+   "hp": 120,
+   "party": [
+    [
+     "okupa",
+     6
+    ]
+   ],
+   "gimmick": "Se cura 10 % si nadie le ataca en un turno: «de aquí no me muevo».",
+   "onWin": {
+    "setFlags": [
+     "boss:okupa"
+    ],
+    "keyItems": [
+     "llave_portal"
+    ]
+   },
+   "mech": {
+    "idleHeal": 0.1
+   }
+  },
+  "rata_reina": {
+   "name": "Rata Reina del Canal",
+   "zone": "cloacas",
+   "lvl": 11,
+   "hp": 320,
+   "party": [
+    [
+     "rata_reina",
+     11
+    ],
+    [
+     "ratilla",
+     9
+    ],
+    [
+     "ratilla",
+     9
+    ]
+   ],
+   "gimmick": "Invoca crías cada 3 turnos. Dentro tiene el decreto original.",
+   "onWin": {
+    "setFlags": [
+     "boss:rata_reina"
+    ],
+    "keyItems": [
+     "baldosa_1"
+    ]
+   },
+   "mech": {
+    "summon": {
+     "every": 4,
+     "sp": "ratilla",
+     "lvl": 8,
+     "max": 4,
+     "text": "¡La Rata Reina chilla y sale otra cría de la alcantarilla!"
+    }
+   }
+  },
+  "julian": {
+   "name": "Julián «El Gorrón»",
+   "zone": "estacion_fantasma",
+   "lvl": 15,
+   "hp": 380,
+   "party": [
+    [
+     "vapeador",
+     15
+    ],
+    [
+     "fantasmin",
+     13
+    ]
+   ],
+   "gimmick": "Niebla de vapor: baja la precisión. Te roba un objeto curativo y se lo come.",
+   "onWin": {
+    "setFlags": [
+     "boss:julian"
+    ]
+   },
+   "nextPhase": "revisor_eterno",
+   "mech": {
+    "fog": 1,
+    "steal": 3
+   }
+  },
+  "revisor_eterno": {
+   "name": "El Revisor Eterno",
+   "zone": "estacion_fantasma",
+   "lvl": 16,
+   "hp": 460,
+   "party": [
+    [
+     "farolafantasma",
+     16
+    ]
+   ],
+   "gimmick": "Multa: aplica veneno al que más daño hizo el turno anterior.",
+   "onWin": {
+    "setFlags": [
+     "boss:revisor_eterno"
+    ],
+    "keyItems": [
+     "baldosa_2",
+     "bonometro"
+    ]
+   },
+   "mech": {
+    "fine": 1
+   }
+  },
+  "vecino_silencio": {
+   "name": "El Vecino del Silencio",
+   "zone": "sala_sotano",
+   "lvl": 21,
+   "hp": 620,
+   "party": [
+    [
+     "vecino_silencio",
+     21
+    ]
+   ],
+   "gimmick": "Golpe en la pared: duerme a un héroe. Temazo despierta.",
+   "onWin": {
+    "setFlags": [
+     "boss:vecino_silencio",
+     "veh:furgo"
+    ],
+    "keyItems": [
+     "baldosa_3"
+    ]
+   },
+   "mech": {
+    "sleepWall": 0.6
+   }
+  },
+  "presupuesto": {
+   "name": "El Presupuesto Infinito",
+   "zone": "escuelas",
+   "lvl": 26,
+   "hp": 900,
+   "party": [
+    [
+     "presupuesto",
+     26
+    ],
+    [
+     "bolsin",
+     24
+    ]
+   ],
+   "gimmick": "«Partidas nuevas»: se cura un 15 % cada vez que recibe 3 golpes. Cuentas Claras lo anula.",
+   "onWin": {
+    "setFlags": [
+     "boss:presupuesto"
+    ],
+    "keyItems": [
+     "baldosa_4"
+    ]
+   },
+   "mech": {
+    "regenHits": {
+     "hits": 3,
+     "pct": 0.15,
+     "cancel": "cuentas_claras",
+     "off": 3
+    }
+   }
+  },
+  "ariel": {
+   "name": "Ariel «el Perfeccionista»",
+   "zone": "palacio",
+   "lvl": 29,
+   "hp": 700,
+   "party": [
+    [
+     "pantallazo",
+     29
+    ],
+    [
+     "bugcito",
+     27
+    ]
+   ],
+   "gimmick": "Revisa: repite la acción del turno anterior del grupo contra el grupo.",
+   "onWin": {
+    "setFlags": [
+     "boss:ariel"
+    ],
+    "keyItems": [
+     "plano_palacio"
+    ]
+   },
+   "mech": {
+    "mirror": 0.5
+   }
+  },
+  "octavio": {
+   "name": "Octavio, «el Ordenador»",
+   "zone": "palacio",
+   "lvl": 32,
+   "hp": 1100,
+   "party": [
+    [
+     "mimotirano",
+     32
+    ],
+    [
+     "mimo",
+     30
+    ]
+   ],
+   "gimmick": "Alinea: el héroe más rápido pierde un turno de cada dos.",
+   "onWin": {
+    "setFlags": [
+     "boss:octavio"
+    ]
+   },
+   "mech": {
+    "alinear": 1
+   }
+  },
+  "elias_madre": {
+   "name": "Elías y la Madre de Elías",
+   "zone": "bazar",
+   "lvl": 34,
+   "hp": 1300,
+   "party": [
+    [
+     "monedon",
+     34
+    ],
+    [
+     "duende",
+     34
+    ]
+   ],
+   "gimmick": "Combate doble: la Madre te cobra 50 de dinero por cada objeto que uses.",
+   "onWin": {
+    "setFlags": [
+     "boss:elias_madre"
+    ]
+   },
+   "mech": {
+    "tax": 50
+   }
+  },
+  "general_agenda": {
+   "name": "General Agenda",
+   "zone": "catacumbas",
+   "lvl": 37,
+   "hp": 1600,
+   "party": [
+    [
+     "general_agenda",
+     37
+    ]
+   ],
+   "gimmick": "Anuncia sus ataques con 2 turnos de antelación: defiéndete en el turno correcto.",
+   "onWin": {
+    "setFlags": [
+     "boss:general_agenda"
+    ],
+    "keyItems": [
+     "carnet",
+     "llaves_panda_dorado",
+     "baldosa_1",
+     "baldosa_2"
+    ]
+   },
+   "mech": {
+    "telegraph": {
+     "every": 3,
+     "mult": 2.4,
+     "name": "Reunión de todo el día"
+    }
+   }
+  },
+  "tanis": {
+   "name": "Tanis (amistoso)",
+   "zone": "torrevieja",
+   "lvl": 38,
+   "hp": 1200,
+   "party": [
+    [
+     "osazo",
+     38
+    ],
+    [
+     "osito",
+     36
+    ]
+   ],
+   "gimmick": "Abrazo: inmoviliza a un héroe 1 turno. No hay penalización si pierdes.",
+   "onWin": {
+    "setFlags": [
+     "beat:tanis"
+    ]
+   },
+   "mech": {
+    "hug": 2
+   }
+  },
+  "rodolfo": {
+   "name": "Rodolfo, el Padrino del Póker",
+   "zone": "casino",
+   "lvl": 40,
+   "hp": 1500,
+   "party": [
+    [
+     "cuervo",
+     40
+    ],
+    [
+     "monedon",
+     38
+    ]
+   ],
+   "gimmick": "As en la manga: cada 3 turnos, golpe crítico seguro. Rebalanceo lo adelanta.",
+   "onWin": {
+    "setFlags": [
+     "boss:rodolfo"
+    ]
+   },
+   "mech": {
+    "ace": {
+     "every": 3,
+     "mult": 2.6
+    }
+   }
+  },
+  "almirante": {
+   "name": "Almirante Penalización",
+   "zone": "laguna",
+   "lvl": 43,
+   "hp": 2100,
+   "party": [
+    [
+     "almirante",
+     43
+    ],
+    [
+     "medusa",
+     40
+    ]
+   ],
+   "gimmick": "Interés: su ataque sube un 10 % por cada turno que pase sin recibir daño.",
+   "onWin": {
+    "setFlags": [
+     "boss:almirante"
+    ],
+    "keyItems": [
+     "inmobarco",
+     "baldosa_3",
+     "baldosa_5",
+     "vuelo"
+    ]
+   },
+   "mech": {
+    "interest": 0.1
+   }
+  },
+  "coronel_monzon": {
+   "name": "Coronel Monzón",
+   "zone": "templo_monos",
+   "lvl": 47,
+   "hp": 2600,
+   "party": [
+    [
+     "coronel_monzon",
+     47
+    ],
+    [
+     "gaviota",
+     44
+    ]
+   ],
+   "gimmick": "Cambia el clima cada 2 turnos y su tipo de ataque cambia con él.",
+   "onWin": {
+    "setFlags": [
+     "boss:coronel_monzon"
+    ],
+    "keyItems": [
+     "baldosa_4",
+     "baldosa_6"
+    ]
+   },
+   "mech": {
+    "weather": {
+     "every": 2,
+     "list": [
+      {
+       "name": "lluvia de monzón",
+       "type": "CAÑA"
+      },
+      {
+       "name": "bochorno",
+       "type": "HUMO"
+      },
+      {
+       "name": "tormenta eléctrica",
+       "type": "RED"
+      },
+      {
+       "name": "niebla del templo",
+       "type": "ESPECTRO"
+      }
+     ]
+    }
+   }
+  },
+  "comandante": {
+   "name": "Comandante Decreto",
+   "zone": "torre",
+   "lvl": 52,
+   "hp": 3200,
+   "party": [
+    [
+     "mimotirano",
+     50
+    ],
+    [
+     "cuervo",
+     50
+    ]
+   ],
+   "gimmick": "Decretos: prohíbe una orden (Habilidad u Objeto) cada turno.",
+   "onWin": {
+    "setFlags": [
+     "boss:comandante"
+    ]
+   },
+   "mech": {
+    "forbid": 1
+   }
+  },
+  "dia_uno_1": {
+   "name": "El Día Uno · El Gran Recibo",
+   "zone": "torre",
+   "lvl": 56,
+   "hp": 4200,
+   "party": [
+    [
+     "dia_uno",
+     56
+    ]
+   ],
+   "gimmick": "Cargo: daño a todos; Domiciliación: roba PM.",
+   "onWin": {
+    "setFlags": [
+     "boss:dia_uno_1"
+    ]
+   },
+   "nextPhase": "dia_uno_2",
+   "mech": {
+    "cargo": 2
+   }
+  },
+  "dia_uno_2": {
+   "name": "El Día Uno · La Mensualidad Eterna",
+   "zone": "torre",
+   "lvl": 58,
+   "hp": 5200,
+   "party": [
+    [
+     "dia_uno",
+     58
+    ]
+   ],
+   "gimmick": "Cuenta atrás 6→1: al llegar a 1 todos pierden sus PM. Improvisar en el turno 1 rompe el ciclo.",
+   "onWin": {
+    "setFlags": [
+     "boss:dia_uno_2"
+    ]
+   },
+   "mech": {
+    "countdown": 6
+   }
+  }
+ },
+ "npcs": {
+  "leandro_casa": {
+   "cast": "leandro",
+   "name": "LEANDRO",
+   "zone": "casa",
+   "lines": [
+    "¡Socio! La hoja de cálculo no se rellena sola. Hoy vengo con regalo: tres bichos en la mochila.",
+    "Celdín calcula, Farolín echa humo, Cañita va siempre fresquita. Elige, que es una inversión, no un regalo.",
+    "Y me piro, que tengo una reunión de inversores. Es un bar, pero es una reunión."
+   ],
+   "starter": true,
+   "after": [
+    "Diversifica, socio. Y trae ROI."
+   ]
+  },
+  "hugo_casa": {
+   "cast": "hugo",
+   "name": "HUGO",
+   "zone": "casa",
+   "lines": [
+    "*sin levantar la vista del portátil* Has elegido bicho en cuatro coma siete segundos. Sin análisis de riesgo.",
+    "Combate rápido. Tengo una call en doce minutos."
+   ],
+   "showIf": "starter",
+   "trainer": {
+    "canLose": true,
+    "partyByStarter": {
+     "excelin": [
+      [
+       "farolin",
+       5
+      ]
+     ],
+     "farolin": [
+      [
+       "canita",
+       5
+      ]
+     ],
+     "canita": [
+      [
+       "excelin",
+       5
+      ]
+     ]
+    },
+    "win": [
+     "Visto."
+    ],
+    "lose": [
+     "Previsible. Una nicada no siempre sale bien."
+    ]
+   },
+   "after": [
+    "Mi dashboard marca anomalías en el trastero. Te pasé el link. No lo has abierto, ¿verdad?"
+   ]
+  },
+  "beni_casa": {
+   "cast": "beni",
+   "name": "BENI",
+   "zone": "casa",
+   "lines": [
+    "*con una caña en la mano* Tío, ¿vas a salvar Madrid? Me apunto. A todo. Siempre.",
+    "Bueno, luego me arrepiento. Pero me apunto."
+   ]
+  },
+  "anselmo": {
+   "cast": "casero",
+   "name": "DON ANSELMO",
+   "zone": "casa",
+   "lines": [
+    "Muy buenas. Día 1. Ya sabes lo que toca.",
+    "…¿Oyes eso? El portal cruje. Eso no lo cubre la fianza. Baja al trastero y mira qué pasa."
+   ],
+   "setFlag": "talk:anselmo"
+  },
+  "leandro_lonja": {
+   "cast": "leandro",
+   "name": "LEANDRO",
+   "zone": "tetuan",
+   "lines": [
+    "Me han congelado la Lonja de la Liquidez, socio.",
+    "Sin liquidez no hay mercado. Y sin mercado, no hay verbena.",
+    "Los vecinos dicen que el decreto original está ahí abajo, en las Cloacas del Canal."
+   ],
+   "quest": "q_mercado"
+  },
+  "gael": {
+   "cast": "gael",
+   "name": "GAEL",
+   "zone": "tetuan",
+   "lines": [
+    "Nico, tengo que apuntar a 40 vecinos a la verbena en 10 días y todos dicen «luego».",
+    "¿Qué hago? …Ya, ya: te lo pregunto a ti, y tú me preguntas a mí."
+   ],
+   "quest": "sq_40hab"
+  },
+  "casero_calle": {
+   "cast": "casero",
+   "name": "DON ANSELMO",
+   "zone": "tetuan",
+   "lines": [
+    "Hacia Chamberí no pasa nadie sin demostrar liquidez.",
+    "El orden es poder. El alquiler sube. Tu moral baja."
+   ],
+   "gate": {
+    "flag": "ch1:casero_pagado"
+   },
+   "after": [
+    "*se aparta* Una menos. Quedan cinco. …Nada, cosas mías."
+   ],
+   "setFlagIf": {
+    "when": {
+     "flag": "boss:rata_reina"
+    },
+    "flag": "ch1:casero_pagado",
+    "lines": [
+     "¿Liquidez? *mira el decreto original de la Rata Reina* …Esto es papel mojado. Pagado. Pasa.",
+     "Una menos. Quedan cinco."
+    ]
+   }
+  },
+  "soraya_banco": {
+   "cast": "soraya",
+   "name": "SORAYA",
+   "zone": "chamberi",
+   "lines": [
+    "¡Ay, mi amor! Mi algoritmo está en bucle: compra Calma, vende Pánico, dame un momentito que te explico…",
+    "…el rebalanceo, la alta frecuencia, el drawdown… total, que la Estación Fantasma me mete ruido.",
+    "¿Vamos? Cojo el abrigo y voy."
+   ],
+   "quest": "q_olavide",
+   "textSpeed": 2
+  },
+  "alba_terraza": {
+   "cast": "alba",
+   "name": "ALBA",
+   "zone": "chamberi",
+   "lines": [
+    "Shh. Estoy repasando el reglamento de la comunidad. …Vale, ¿qué pasa?",
+    "Si me traes un café, te debo una. Y yo las deudas las dejo por escrito."
+   ],
+   "give": {
+    "item": "favor_alba"
+   }
+  },
+  "mei": {
+   "cast": "mei",
+   "name": "MEI",
+   "zone": "chamberi",
+   "lines": [
+    "Crupier de Cartas Imposibles, a tu servicio. ¿Cambiamos cartas de piratas?",
+    "Tranquilo, nunca timo a nadie. Casi nunca."
+   ],
+   "quest": "sq_cartas",
+   "setFlagIf": [
+    {
+     "when": true,
+     "flag": "cartas:1",
+     "lines": [
+      "Ronda 1: me das un pirata tuerto, te doy uno con loro. Justo."
+     ]
+    },
+    {
+     "when": {
+      "flag": "cartas:1"
+     },
+     "flag": "cartas:2",
+     "lines": [
+      "Ronda 2: tu capitán por mi grumete. …Vale, no cuela. Capitán por capitán."
+     ]
+    },
+    {
+     "when": {
+      "flag": "cartas:2"
+     },
+     "flag": "cartas:3",
+     "lines": [
+      "Ronda 3: sin trampas. Lo prometo. *se le cae un as de la manga* Eso no cuenta."
+     ]
+    },
+    {
+     "when": {
+      "flag": "cadena:3"
+     },
+     "flag": "cadena:4",
+     "lines": [
+      "Un vinilo de los buenos. A cambio, una carta de piratas legítima. Casi."
+     ]
+    }
+   ]
+  },
+  "julian": {
+   "cast": "julian",
+   "name": "JULIÁN «EL GORRÓN»",
+   "zone": "estacion_fantasma",
+   "lines": [
+    "*nube de vapor* Me desahuciaron por «consumo de comida ajena». Aquí nadie me pide cuentas.",
+    "Me fui por los túneles y volví con flow y venganza. Esta baldosa es lo único que me queda. No te la doy."
+   ],
+   "boss": "julian",
+   "after": [
+    "Vale, vale… ¿tenéis algo en la nevera? Pregunto por preguntar."
+   ],
+   "countOnce": {
+    "c": "rata",
+    "when": {
+     "flag": "boss:julian"
+    },
+    "label": "Comidas a Julián",
+    "lines": [
+     "*le das algo de la mochila* Vale… gracias. No se lo digas a nadie."
+    ]
+   }
+  },
+  "vera_portal": {
+   "cast": "vera",
+   "name": "VERA",
+   "zone": "lavapies",
+   "lines": [
+    "¡Ey! Aquí en el portal hay fiesta aunque el decreto diga silencio a las diez.",
+    "Me han robado el altavoz, mi vida. Y a Beni la guitarra: lo he visto llorar.",
+    "Traedme tres instrumentos y abrimos la Sala del Sótano."
+   ],
+   "quest": "q_instrumentos"
+  },
+  "saul_nave": {
+   "cast": "saul",
+   "name": "SAÚL",
+   "zone": "lavapies",
+   "lines": [
+    "Tenía un fin de semana libre al año y el decreto me lo ha quitado. UNO.",
+    "¿Una cañita y unas bravas antes de la Sala? No hay huevos."
+   ],
+   "quest": "q_noche",
+   "setFlagIf": [
+    {
+     "when": {
+      "flag": "cadena:1"
+     },
+     "flag": "cadena:2",
+     "lines": [
+      "¿Zapatillas? Para mi único finde libre. Toma un barril, que me sobran."
+     ]
+    }
+   ]
+  },
+  "patriarca": {
+   "cast": "patriarca",
+   "name": "EL PATRIARCA",
+   "zone": "penafria",
+   "lines": [
+    "A Valdecaldera no entra nadie sin su botella de orujo Legendario. Es tradición.",
+    "Y el pijama de invierno, que aquí por la noche hace un frío que pela."
+   ],
+   "quest": "q_peaje",
+   "gate": {
+    "flag": "ch4:peaje"
+   },
+   "after": [
+    "Bienvenidos a Valdecaldera. Aquí la caldereta se respeta y la lista se cumple."
+   ]
+  },
+  "peña_lista": {
+   "cast": "vecina",
+   "name": "LA PEÑA",
+   "zone": "penafria",
+   "lines": [
+    "Comida del sábado: caldereta. Hablad con la peña y apuntadlos: 1. Nico. 2. … ¿alguien más?",
+    "La obra de la sede se deshace sola cada noche. El constructor jura que él no ha sido."
+   ],
+   "quest": "q_peña",
+   "setFlagIf": {
+    "when": {
+     "all": [
+      {
+       "flag": "talk:peña_cocinera"
+      },
+      {
+       "flag": "talk:peña_obra"
+      },
+      {
+       "flag": "talk:abuelo_escuela"
+      },
+      {
+       "flag": "talk:vecino_nuevo"
+      },
+      {
+       "flag": "talk:charanga"
+      },
+      {
+       "flag": "talk:leyenda_penafria"
+      }
+     ]
+    },
+    "flag": "q:peña_reunida",
+    "lines": [
+     "1. Nico… 12. El vecino nuevo. ¡Lista cerrada! Ya somos doce para la caldereta.",
+     "Ahora, al colegio viejo: si la obra se deshace, algo hay en el sótano."
+    ]
+   }
+  },
+  "alba_notaria": {
+   "cast": "alba",
+   "name": "ALBA",
+   "zone": "sol",
+   "lines": [
+    "Para entrar en el Palacio hace falta un Acta. Y yo te la firmo, que te conozco.",
+    "Sois un desastre, pero un desastre adorable."
+   ],
+   "give": {
+    "keyItem": "acta"
+   }
+  },
+  "ariel": {
+   "cast": "ariel",
+   "name": "ARIEL",
+   "zone": "palacio",
+   "lines": [
+    "Nada sale de aquí sin pasar por mi revisión. Ni tú. Ni tu estrategia.",
+    "Si todo está revisado tres veces, no le pasa nada malo a nadie. ¿Lo entiendes?"
+   ],
+   "boss": "ariel",
+   "after": [
+    "¿Beni va con vosotros? …Tomad el plano. Lo he revisado tres veces. Aún no estoy tranquilo."
+   ]
+  },
+  "octavio": {
+   "cast": "octavio",
+   "name": "OCTAVIO",
+   "zone": "palacio",
+   "lines": [
+    "Las vacaciones, por decreto. Los debates, ganados por decreto. Las risas, con cita previa.",
+    "Tu improvisación es caos, Nico. Y el caos se come las ciudades."
+   ],
+   "boss": "octavio"
+  },
+  "tio_autoescuela": {
+   "cast": "tio",
+   "name": "EL TÍO DE LA AUTOESCUELA",
+   "zone": "salamanca",
+   "lines": [
+    "Sin teórico no hay carnet, y sin carnet no hay Panda Dorado.",
+    "Pregunta 1: si un bicho cruza en ámbar con una cuenta pendiente, ¿quién paga la multa?"
+   ],
+   "quest": "q_carnet",
+   "quiz": {
+    "flag": "q:test_ok",
+    "need": 8,
+    "qs": [
+     [
+      "Un bicho cruza en ámbar con la cuenta de la cena pendiente. ¿Quién paga?",
+      [
+       "El bicho",
+       "El que organizó",
+       "Se divide entre todos"
+      ],
+      2
+     ],
+     [
+      "La señal de «Ceda el paso» en la M-30 significa…",
+      [
+       "Nada, es decorativa",
+       "Ceder el paso",
+       "Acelerar con fe"
+      ],
+      1
+     ],
+     [
+      "Vais cinco y el coche es de cuatro plazas. ¿Qué haces?",
+      [
+       "El quinto, en el maletero",
+       "Dos viajes",
+       "Que Beni vaya andando"
+      ],
+      1
+     ],
+     [
+      "Distancia de seguridad con un autobús urbano:",
+      [
+       "La de un bocata",
+       "Unos dos segundos",
+       "Pegadito, que corta el aire"
+      ],
+      1
+     ],
+     [
+      "El GPS dice «gire a la derecha» y la calle es peatonal. Tú:",
+      [
+       "Giras igual",
+       "Buscas otra ruta",
+       "Tocas el claxon"
+      ],
+      1
+     ],
+     [
+      "¿Cuándo se usan las luces largas?",
+      [
+       "En la Castellana a las tres",
+       "En carretera sin nadie delante",
+       "Para saludar"
+      ],
+      1
+     ],
+     [
+      "En una rotonda tiene preferencia…",
+      [
+       "El que ya está dentro",
+       "El que más pita",
+       "El que va a la autoescuela"
+      ],
+      0
+     ],
+     [
+      "¿Se conduce después de tres cañas «pequeñitas»?",
+      [
+       "Sí, eran pequeñitas",
+       "No",
+       "Solo por el carril bus"
+      ],
+      1
+     ],
+     [
+      "Te para la Guardia Civil. Lo primero:",
+      [
+       "Enseñarle tu hoja de gastos",
+       "Bajar la música y saludar",
+       "Improvisar"
+      ],
+      1
+     ],
+     [
+      "¿Quién es el ser más mítico de Salamanca?",
+      [
+       "El tío de la autoescuela",
+       "Bruno",
+       "El Conferencias"
+      ],
+      0
+     ]
+    ],
+    "win": [
+     "Aprobado. Raspado, pero aprobado. Ahora quitadle la agenda al General y el carnet es vuestro."
+    ],
+    "fail": [
+     "Suspenso. Repasad, que el examen no se va a ningún sitio. Yo tampoco."
+    ]
+   }
+  },
+  "bruno": {
+   "cast": "bruno",
+   "name": "BRUNO",
+   "zone": "salamanca",
+   "lines": [
+    "La pista está al norte. O al sur. Bueno, depende de cómo lo mires. ¿Tú qué opinas? Pues eso, lo que tú digas."
+   ]
+  },
+  "conferencias": {
+   "cast": "cipriano",
+   "name": "CIPRIANO «EL CONFERENCIAS»",
+   "zone": "catacumbas",
+   "lines": [
+    "Esto se hunde, como todo. Pero mirad qué arco. Siglo I. Os lo explico.",
+    "…Tres horas después: y por eso la puerta se abre con la respuesta C."
+   ]
+  },
+  "elias": {
+   "cast": "elias",
+   "name": "ELÍAS",
+   "zone": "bazar",
+   "lines": [
+    "Mi negocio es pequeño, pero mi cartel es enorme. Y la gasolina, que dicen que mañana sube."
+   ],
+   "boss": "elias_madre",
+   "setFlagIf": [
+    {
+     "when": {
+      "flag": "cadena:6"
+     },
+     "flag": "cadena:7",
+     "lines": [
+      "¿Una póliza? Mi madre la querrá. Os doy esto a cambio… precio de amigo, que es el mismo."
+     ]
+    }
+   ]
+  },
+  "madre_elias": {
+   "cast": "madre",
+   "name": "LA MADRE DE ELÍAS",
+   "zone": "bazar",
+   "lines": [
+    "Aquí todo se cobra. Hasta el aire. ¿Una Coca-Cola? Uno cincuenta. Sí, a ti también."
+   ]
+  },
+  "tanis": {
+   "cast": "tanis",
+   "name": "TANIS",
+   "zone": "torrevieja",
+   "lines": [
+    "*voz suave* Holaaa. Para entrar en Torrevieja tienes que demostrar que eres duro.",
+    "¡Abrazo de bienvenida!"
+   ],
+   "boss": "tanis",
+   "trainer": {
+    "canLose": true,
+    "win": [
+     "Eres durito. Pasa, pasa."
+    ],
+    "lose": [
+     "Ay, perdona, ¿te he apretado mucho? Pasa igual, hombre."
+    ]
+   },
+   "gate": {
+    "flag": "beat:tanis"
+   }
+  },
+  "fermin_puerto": {
+   "cast": "fermin",
+   "name": "FERMÍN",
+   "zone": "torrevieja",
+   "lines": [
+    "Chavales, el Almirante nos ha embargado las Barcazas.",
+    "Tenía la lista hecha: dos barcos, 20 personas, a partes iguales.",
+    "El que no pague antes del viernes, un 10 % de interés. Con eso compramos bebida."
+   ],
+   "quest": "q_inmobarcos"
+  },
+  "rodolfo": {
+   "cast": "rodolfo",
+   "name": "RODOLFO",
+   "zone": "casino",
+   "lines": [
+    "Siéntate. Me he jugado los barcos del pueblo contra el Almirante para recuperarlos. Voy perdiendo.",
+    "Yo juego la partida guardada de otro. Hoy, la tuya."
+   ],
+   "boss": "rodolfo",
+   "after": [
+    "Buena mano. Tomad las fichas: la ruta a la Laguna está en el reverso."
+   ]
+  },
+  "rufo": {
+   "cast": "rufo",
+   "name": "RUFO",
+   "zone": "torrevieja",
+   "lines": [
+    "Seguro de casco para el barco: el primero, de regalo. Lee la letra pequeña. O no, mejor no.",
+    "Y si queréis rentabilidad, bonos milagro. Rentan muchísimo. Hasta que no."
+   ],
+   "shop": [
+    "preferentes"
+   ],
+   "give": {
+    "item": "poliza_dudosa"
+   },
+   "setFlagIf": [
+    {
+     "when": {
+      "flag": "cadena:5"
+     },
+     "flag": "cadena:6",
+     "lines": [
+      "Una entrada dorada… Os doy una póliza. Con letra pequeña, pero póliza."
+     ]
+    }
+   ]
+  },
+  "leandro_bar": {
+   "cast": "leandro",
+   "name": "LEANDRO",
+   "zone": "torrevieja",
+   "lines": [
+    "¿Te he contado lo del chiringuito de horchata cripto? Casi sale. Es todo lo que puedo decir sin abogado."
+   ],
+   "quest": "sq_leyenda",
+   "hideIf": "nunca"
+  },
+  "mauro_villa": {
+   "cast": "mauro",
+   "name": "MAURO",
+   "zone": "bali",
+   "lines": [
+    "Bienvenidos. Aquí el finde dura una semana, TODAS las semanas.",
+    "El monzón se lleva los planos cada tarde. Alquilad una moto y salid temprano, antes de que pegue el sol."
+   ],
+   "quest": "q_villas"
+  },
+  "teo_obra": {
+   "cast": "teo",
+   "name": "TEO",
+   "zone": "bali",
+   "lines": [
+    "La villa estará lista el finde que viene. Lo digo cada finde.",
+    "Mi vena chapucera no me deja hacer las cosas bien. Por eso salen geniales."
+   ],
+   "quest": "sq_bali_planos"
+  },
+  "anselmo_guardian": {
+   "cast": "casero",
+   "name": "DON ANSELMO",
+   "zone": "sol",
+   "lines": [
+    "*se quita la gorra; el llavero brilla como un faro* Soy el Guardián del Kilómetro Cero.",
+    "Cada Día 1 que os cobraba, renovaba el sello. Vosotros pagabais tarde. Por eso se agrietó.",
+    "Tomad. El Recibo Pagado. Por una vez, invita la casa."
+   ],
+   "give": {
+    "keyItem": "recibo_pagado"
+   },
+   "showIf": "boss:coronel_monzon"
+  },
+  "cuco": {
+   "cast": "cuco",
+   "name": "DON CUCO «EL CANTOR»",
+   "zone": "*",
+   "lines": [
+    "*ajusta el micro* Y así acaba otro capítulo… con sentimiento."
+   ]
+  },
+  "jun": {
+   "cast": "jun",
+   "name": "JUN",
+   "zone": "usera",
+   "lines": [
+    "Las entradas salen siete días antes, a las ocho en punto. Ni un minuto más tarde."
+   ],
+   "quest": "sq_taquilla",
+   "setFlagIf": [
+    {
+     "when": {
+      "flag": "cadena:4"
+     },
+     "flag": "cadena:5",
+     "lines": [
+      "Esa carta es rarísima. Os doy una entrada dorada para el concierto."
+     ]
+    }
+   ],
+   "quiz": {
+    "flag": "taquilla:ok",
+    "need": 2,
+    "qs": [
+     [
+      "Las entradas del concierto del sábado 14 salen…",
+      [
+       "El 7 a las 8:00",
+       "El 14 a las 8:00",
+       "El 7 a las 20:00"
+      ],
+      0
+     ],
+     [
+      "¿A qué hora entras en la cola virtual?",
+      [
+       "A las 7:59",
+       "A las 8:05",
+       "Cuando me acuerde"
+      ],
+      0
+     ]
+    ],
+    "win": [
+     "¡Eso es! Siete días antes, a las ocho en punto. Tenéis madera de Taquilla Imposible."
+    ],
+    "fail": [
+     "Tarde. Agotadas. Como siempre. Probad otra vez."
+    ]
+   }
+  },
+  "ivo": {
+   "cast": "ivo",
+   "name": "IVO",
+   "zone": "retiro",
+   "lines": [
+    "El sábado tengo carrera. ¿Te apuntas o te da miedo?"
+   ],
+   "quest": "sq_carrera",
+   "setFlagIf": [
+    {
+     "when": {
+      "flag": "talk:cadena_favores"
+     },
+     "flag": "cadena:1",
+     "lines": [
+      "¿Un dorsal para el sábado? Toma mis zapatillas viejas. Corren solas."
+     ]
+    }
+   ]
+  },
+  "vecina_rellano": {
+   "cast": "vecina",
+   "name": "VECINA DEL RELLANO",
+   "zone": "casa",
+   "role": "joke",
+   "lines": [
+    "¿Otra vez cocinando a las cuatro de la mañana? El extractor y yo ya somos íntimos."
+   ],
+   "after": [
+    "Desde que bajaste al trastero hasta el ascensor sube más contento."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:casa"
+   }
+  },
+  "vecino_trastero": {
+   "cast": "vecino",
+   "name": "VECINO DEL SEGUNDO",
+   "zone": "casa",
+   "role": "hint_dungeon",
+   "lines": [
+    "En el trastero se oye roncar a un colchón. Y yo no tengo colchón ahí abajo."
+   ],
+   "after": [
+    "El colchón se ha ido. Me ha dejado una nota: «Gracias por todo»."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:casa"
+   }
+  },
+  "buzon": {
+   "cast": "*",
+   "name": "BUZÓN",
+   "zone": "casa",
+   "role": "lore",
+   "lines": [
+    "*un folleto* «¿Sabía que bajo la Puerta del Sol hay seis baldosas que nadie ha visto?»"
+   ]
+  },
+  "pescadera": {
+   "cast": "vecina",
+   "name": "PESCADERA",
+   "zone": "tetuan",
+   "role": "hint_dungeon",
+   "lines": [
+    "Desde el decreto el pescado no se vende… y por la rejilla de la calle se oyen ratas cantar."
+   ],
+   "after": [
+    "¡Vuelve el género! Y las ratas se han callado, gracias a Dios."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:tetuan"
+   }
+  },
+  "frutero": {
+   "cast": "vecino",
+   "name": "FRUTERO",
+   "zone": "tetuan",
+   "role": "hint_dungeon",
+   "lines": [
+    "La compuerta de las Cloacas está junto al Canal. La abre un interruptor oxidado, majo."
+   ],
+   "after": [
+    "Te guardo las mejores mandarinas. Por las ratas, ya me entiendes."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:tetuan"
+   }
+  },
+  "abuela_mercado": {
+   "cast": "abuela",
+   "name": "ABUELA DEL TERCERO",
+   "zone": "tetuan",
+   "role": "melancholy",
+   "lines": [
+    "En el 78 este mercado olía a vida. Ahora huele a decreto.",
+    "Mi marido vendía aquí. Gritaba los precios como quien canta."
+   ],
+   "after": [
+    "Hoy he oído gritar precios otra vez. Se me ha puesto la piel de gallina."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:tetuan"
+   }
+  },
+  "chaval_bici": {
+   "cast": "chaval",
+   "name": "CHAVAL",
+   "zone": "tetuan",
+   "role": "hint_next",
+   "lines": [
+    "Mi primo dice que en Olavide han cerrado las terrazas. ¡Las terrazas! Eso es peor que el cole."
+   ],
+   "after": [
+    "Dicen que en Chamberí hay una estación que no sale en los mapas. Mola."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:tetuan"
+   }
+  },
+  "leyenda_tetuan": {
+   "cast": "abuelo",
+   "name": "ABUELO DEL BANCO",
+   "zone": "tetuan",
+   "role": "lore",
+   "lines": [
+    "Mi padre decía que las baldosas de Sol se pisan sin querer. Por eso Madrid improvisa."
+   ]
+  },
+  "quiosco_tetuan": {
+   "cast": "quiosquero",
+   "name": "QUIOSQUERO",
+   "zone": "tetuan",
+   "role": "shop",
+   "lines": [
+    "Bocatas, pinchos y el periódico de ayer, que sale más barato y dice lo mismo."
+   ],
+   "shop": [
+    "bocata",
+    "tortilla",
+    "manzanilla"
+   ]
+  },
+  "farma_tetuan": {
+   "cast": "farmaceutica",
+   "name": "FARMACÉUTICA DE GUARDIA",
+   "zone": "tetuan",
+   "role": "farmacia",
+   "lines": [
+    "Os curo y lo apunto todo en el libro. Vuelve con salud, que la salud no se alquila."
+   ],
+   "heal": true,
+   "save": true,
+   "ritual": "xpToNext"
+  },
+  "runner_tetuan": {
+   "cast": "runner",
+   "name": "RUNNER",
+   "zone": "tetuan",
+   "role": "joke",
+   "lines": [
+    "El decreto dice que solo se corre de 7 a 7:45. Llevo 40 minutos calentando para 5 de carrera."
+   ],
+   "after": [
+    "¡Ya puedo correr a deshoras! He salido a las tres de la tarde en agosto. Error."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:tetuan"
+   }
+  },
+  "recluta_tetuan": {
+   "cast": "decreto",
+   "name": "RECLUTA DECRETO",
+   "zone": "tetuan",
+   "role": "changer",
+   "lines": [
+    "DECRETO Nº 1: queda prohibido improvisar en la vía pública. Circule."
+   ],
+   "after": [
+    "*arranca su propio cartel* No me mire. Esto no ha pasado."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:tetuan"
+   }
+  },
+  "camarero_olavide": {
+   "cast": "camarero",
+   "name": "CAMARERO",
+   "zone": "chamberi",
+   "role": "hint_dungeon",
+   "lines": [
+    "Terraza cerrada. Dicen que el lío viene de la estación vieja, la que tiene niebla."
+   ],
+   "after": [
+    "¡Mesa para cinco! …¿Seis? ¿Quién es el del vape que se come las bravas?"
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:chamberi"
+   }
+  },
+  "revisor_olavide": {
+   "cast": "revisor",
+   "name": "REVISOR JUBILADO",
+   "zone": "chamberi",
+   "role": "hint_dungeon",
+   "lines": [
+    "Trabajé en la estación de Chamberí. Los trenes de ahí no paran nunca. Hay que entrar por la boca tapiada."
+   ],
+   "after": [
+    "Esta mañana ha parado un tren. Llevaba desde el 66 sin parar."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:chamberi"
+   }
+  },
+  "nina_piscina": {
+   "cast": "chaval",
+   "name": "NIÑA DE LA PISCINA",
+   "zone": "chamberi",
+   "role": "melancholy",
+   "lines": [
+    "Hoy íbamos a la piscina todos. Lo había organizado el que siempre lo organiza todo."
+   ],
+   "after": [
+    "¡Piscina mañana! Y lo organiza el del flotador. Dice que es la última vez."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:chamberi"
+   }
+  },
+  "opositor": {
+   "cast": "opositor",
+   "name": "OPOSITOR",
+   "zone": "chamberi",
+   "role": "joke",
+   "lines": [
+    "Llevo media vida opositando. El decreto dice que el temario se estudia en orden. Voy por el tema 1."
+   ],
+   "after": [
+    "He saltado al tema 37. Me he sentido vivo."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:chamberi"
+   }
+  },
+  "trader_olavide": {
+   "cast": "trader",
+   "name": "TRADER",
+   "zone": "chamberi",
+   "role": "hint_next",
+   "lines": [
+    "Por la noche, en Lavapiés, no suena ni un acorde. Malo para el mercado: sin música no hay consumo."
+   ]
+  },
+  "leyenda_chamberi": {
+   "cast": "oficinista",
+   "name": "ARCHIVERA",
+   "zone": "chamberi",
+   "role": "lore",
+   "lines": [
+    "En el archivo pone que las baldosas son seis: barrio, andén, noche, pueblo, mar e isla."
+   ]
+  },
+  "quiosco_chamberi": {
+   "cast": "quiosquero",
+   "name": "QUIOSQUERA",
+   "zone": "chamberi",
+   "role": "shop",
+   "lines": [
+    "Tengo horchata fresquita. Cara, sí. Pero Chamberí es Chamberí."
+   ],
+   "shop": [
+    "bocata",
+    "tortilla",
+    "manzanilla",
+    "horchata"
+   ]
+  },
+  "farma_chamberi": {
+   "cast": "farmaceutica",
+   "name": "FARMACÉUTICA DE GUARDIA",
+   "zone": "chamberi",
+   "role": "farmacia",
+   "lines": [
+    "Os apunto en el libro. Vuelve con salud, que la salud no se alquila."
+   ],
+   "heal": true,
+   "save": true,
+   "ritual": "xpToNext"
+  },
+  "musico_lav": {
+   "cast": "musico",
+   "name": "MÚSICO CALLEJERO",
+   "zone": "lavapies",
+   "role": "hint_dungeon",
+   "lines": [
+    "Me quitaron la trompeta en la Nave de Saúl. Sin trompeta la Sala del Sótano no se abre."
+   ],
+   "after": [
+    "*toca fatal* ¡Pero toca!"
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:lavapies"
+   },
+   "setFlagIf": [
+    {
+     "when": {
+      "flag": "cadena:2"
+     },
+     "flag": "cadena:3",
+     "lines": [
+      "¡Un barril! Fiesta en el portal. Os doy este vinilo, que yo ya me lo sé de memoria."
+     ]
+    }
+   ]
+  },
+  "dependienta_lav": {
+   "cast": "dependienta",
+   "name": "DEPENDIENTA DEL BAZAR",
+   "zone": "lavapies",
+   "role": "hint_dungeon",
+   "lines": [
+    "Vi a un recluta con una guitarra roja hacia Malasaña. Cantaba fatal, la verdad."
+   ],
+   "after": [
+    "La guitarra ha vuelto con su dueño. El de la caña lloraba de alegría."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:lavapies"
+   }
+  },
+  "vecino_balcon": {
+   "cast": "vecino",
+   "name": "VECINO DEL BALCÓN",
+   "zone": "lavapies",
+   "role": "melancholy",
+   "lines": [
+    "Antes no podía dormir por la música. Ahora no puedo dormir por el silencio."
+   ],
+   "after": [
+    "Esta noche no he dormido nada. Qué maravilla."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:lavapies"
+   }
+  },
+  "hipster_lav": {
+   "cast": "hipster",
+   "name": "HIPSTER",
+   "zone": "lavapies",
+   "role": "joke",
+   "lines": [
+    "Escucho silencio desde antes de que estuviera de moda."
+   ],
+   "after": [
+    "Ahora la música es mainstream. Me paso al silencio otra vez."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:lavapies"
+   }
+  },
+  "camionero_lav": {
+   "cast": "camionero",
+   "name": "COLEGA DE SAÚL",
+   "zone": "lavapies",
+   "role": "hint_next",
+   "lines": [
+    "Si salís de Madrid, coged una furgo. En las provincias no llega el metro, que lo sepáis."
+   ]
+  },
+  "leyenda_lav": {
+   "cast": "poeta",
+   "name": "POETA",
+   "zone": "lavapies",
+   "role": "lore",
+   "lines": [
+    "Cada baldosa guarda una chispa. Si se apagan todas, Madrid es solo un calendario."
+   ]
+  },
+  "quiosco_lav": {
+   "cast": "quiosquero",
+   "name": "QUIOSCO DE LAVAPIÉS",
+   "zone": "lavapies",
+   "role": "shop",
+   "lines": [
+    "Pilas para el altavoz, café y bocatas. Lo básico para una revolución."
+   ],
+   "shop": [
+    "bocata",
+    "tortilla",
+    "horchata",
+    "botiquin",
+    "cafe"
+   ]
+  },
+  "farma_lav": {
+   "cast": "farmaceutica",
+   "name": "FARMACÉUTICA DE GUARDIA",
+   "zone": "lavapies",
+   "role": "farmacia",
+   "lines": [
+    "Os apunto en el libro. Vuelve con salud, que la salud no se alquila."
+   ],
+   "heal": true,
+   "save": true,
+   "ritual": "xpToNext"
+  },
+  "peña_cocinera": {
+   "cast": "vecina",
+   "name": "LA DE LA CALDERETA",
+   "zone": "penafria",
+   "role": "joke",
+   "lines": [
+    "Caldereta para doce. Vais quince. Echaré agua, majo, que esto se estira como un chicle."
+   ],
+   "after": [
+    "Ha sobrado caldereta. Eso aquí es noticia."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:penafria"
+   },
+   "countOnce": {
+    "c": "pijamas",
+    "when": {
+     "keyItem": "pijama"
+    },
+    "label": "Pijamas repartidos",
+    "lines": [
+     "¿Un pijama de invierno para mí? Qué detalle, majo."
+    ]
+   }
+  },
+  "peña_obra": {
+   "cast": "vecino",
+   "name": "EL DE LA OBRA",
+   "zone": "penafria",
+   "role": "hint_dungeon",
+   "lines": [
+    "Cada noche la obra se deshace. Yo he oído pasos en el sótano de la escuela. Pasos con casco."
+   ],
+   "after": [
+    "La pared ha aguantado la noche entera. Hasta le hemos puesto nombre."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:penafria"
+   },
+   "countOnce": {
+    "c": "pijamas",
+    "when": {
+     "keyItem": "pijama"
+    },
+    "label": "Pijamas repartidos",
+    "lines": [
+     "¿Un pijama de invierno para mí? Qué detalle, majo."
+    ]
+   }
+  },
+  "peña_almacen": {
+   "cast": "vecino",
+   "name": "EL DE LA FURGO",
+   "zone": "penafria",
+   "role": "hint_dungeon",
+   "lines": [
+    "Sin material no hay obra. El almacén está en la carretera, pero hay que pasar la lista primero."
+   ]
+  },
+  "abuelo_escuela": {
+   "cast": "abuelo",
+   "name": "ABUELO DE LA PLAZA",
+   "zone": "penafria",
+   "role": "melancholy",
+   "lines": [
+    "En esa escuela aprendí a leer. Ahora la pizarra pone deberes sola, por las noches."
+   ],
+   "after": [
+    "La pizarra hoy ponía «muy bien». Con letra de maestra antigua."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:penafria"
+   },
+   "countOnce": {
+    "c": "pijamas",
+    "when": {
+     "keyItem": "pijama"
+    },
+    "label": "Pijamas repartidos",
+    "lines": [
+     "¿Un pijama de invierno para mí? Qué detalle, majo."
+    ]
+   }
+  },
+  "vecino_nuevo": {
+   "cast": "vecino",
+   "name": "EL VECINO NUEVO",
+   "zone": "penafria",
+   "role": "joke",
+   "lines": [
+    "Acabo de llegar al pueblo. ¿Aquí siempre hay tanta lista numerada? Yo soy el 13, ¿no?"
+   ],
+   "after": [
+    "Ya soy de la peña. Me han dado camiseta. Talla M. Uso XL."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:penafria"
+   },
+   "countOnce": {
+    "c": "pijamas",
+    "when": {
+     "keyItem": "pijama"
+    },
+    "label": "Pijamas repartidos",
+    "lines": [
+     "¿Un pijama de invierno para mí? Qué detalle, majo."
+    ]
+   }
+  },
+  "leyenda_penafria": {
+   "cast": "abuela",
+   "name": "ABUELA DEL HORNO",
+   "zone": "penafria",
+   "role": "lore",
+   "lines": [
+    "La baldosa del pueblo la llevaron a Madrid los que se fueron a trabajar. Para no olvidar de dónde venían."
+   ],
+   "countOnce": {
+    "c": "pijamas",
+    "when": {
+     "keyItem": "pijama"
+    },
+    "label": "Pijamas repartidos",
+    "lines": [
+     "¿Un pijama de invierno para mí? Qué detalle, majo."
+    ]
+   }
+  },
+  "charanga": {
+   "cast": "musico",
+   "name": "LA CHARANGA",
+   "zone": "penafria",
+   "role": "hint_next",
+   "lines": [
+    "Cuando acabe la fiesta, volved a Madrid: dicen que en Sol están vallando hasta las palomas."
+   ],
+   "countOnce": {
+    "c": "pijamas",
+    "when": {
+     "keyItem": "pijama"
+    },
+    "label": "Pijamas repartidos",
+    "lines": [
+     "¿Un pijama de invierno para mí? Qué detalle, majo."
+    ]
+   }
+  },
+  "tienda_penafria": {
+   "cast": "quiosquero",
+   "name": "ULTRAMARINOS",
+   "zone": "penafria",
+   "role": "shop",
+   "lines": [
+    "Pijamas de invierno, orujo y chorizo. Todo lo que pide el pueblo."
+   ],
+   "shop": [
+    "tortilla",
+    "horchata",
+    "botiquin",
+    "cafe"
+   ]
+  },
+  "farma_penafria": {
+   "cast": "farmaceutica",
+   "name": "BOTICARIA",
+   "zone": "penafria",
+   "role": "farmacia",
+   "lines": [
+    "Aquí curo con paciencia y con caldo. Vuelve con salud, que la salud no se alquila."
+   ],
+   "heal": true,
+   "save": true,
+   "ritual": "xpToNext"
+  },
+  "mimo_sol": {
+   "cast": "artista",
+   "name": "MIMO DE SOL",
+   "zone": "sol",
+   "role": "joke",
+   "lines": [
+    "*hace como que está en una caja* …*la caja es un decreto*"
+   ],
+   "after": [
+    "*sale de la caja y te da un abrazo invisible*"
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:sol"
+   }
+  },
+  "turista_sol": {
+   "cast": "turista",
+   "name": "TURISTA",
+   "zone": "sol",
+   "role": "hint_dungeon",
+   "lines": [
+    "Fui al Palacio y me pidieron un acta notarial para entrar al baño."
+   ]
+  },
+  "guia_sol": {
+   "cast": "guia",
+   "name": "GUÍA DE ORIENTE",
+   "zone": "sol",
+   "role": "hint_dungeon",
+   "lines": [
+    "El Palacio está todo en simetría. Si mueves una maceta fuera de sitio, se cierran las puertas."
+   ]
+  },
+  "señora_cola": {
+   "cast": "vecina",
+   "name": "SEÑORA DE LA COLA",
+   "zone": "sol",
+   "role": "melancholy",
+   "lines": [
+    "Llevo en esta cola desde el martes. Ya no recuerdo para qué era. Pero no me voy."
+   ],
+   "after": [
+    "La cola se ha disuelto. Me he quedado mirando al cielo. Está gris, hijo. Gris factura."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:sol"
+   }
+  },
+  "leyenda_sol": {
+   "cast": "ujier",
+   "name": "UJIER",
+   "zone": "sol",
+   "role": "lore",
+   "lines": [
+    "Bajo la placa del Kilómetro Cero hay algo que cuenta días. Yo lo oigo cuando cierro."
+   ]
+  },
+  "recluta_elite": {
+   "cast": "decreto",
+   "name": "RECLUTA DE ÉLITE",
+   "zone": "sol",
+   "role": "changer",
+   "lines": [
+    "Acceso al Palacio solo con acta. Sin acta, sin Palacio. Sin Palacio, sin opinión."
+   ],
+   "after": [
+    "…El Comandante nos ha mentido a todos. Yo me voy a mi pueblo."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:sol"
+   }
+  },
+  "taxista_sol": {
+   "cast": "camionero",
+   "name": "TAXISTA",
+   "zone": "sol",
+   "role": "hint_next",
+   "lines": [
+    "Si un día hay que salir pitando de Madrid, pa Salamanca. Allí sacan el carnet hasta las piedras."
+   ]
+  },
+  "quiosco_sol": {
+   "cast": "quiosquero",
+   "name": "QUIOSCO DE SOL",
+   "zone": "sol",
+   "role": "shop",
+   "lines": [
+    "Desde que cambió el cielo todo está un 25 % más caro. No soy yo, es el Día Uno."
+   ],
+   "shop": [
+    "tortilla",
+    "horchata",
+    "botiquin",
+    "cafe",
+    "tupper"
+   ]
+  },
+  "farma_sol": {
+   "cast": "farmaceutica",
+   "name": "FARMACÉUTICA DE GUARDIA",
+   "zone": "sol",
+   "role": "farmacia",
+   "lines": [
+    "Os apunto en el libro. Vuelve con salud, que la salud no se alquila."
+   ],
+   "heal": true,
+   "save": true,
+   "ritual": "xpToNext"
+  },
+  "estudiante_sal": {
+   "cast": "estudiante",
+   "name": "ESTUDIANTE",
+   "zone": "salamanca",
+   "role": "hint_dungeon",
+   "lines": [
+    "El examen de la autoescuela tiene preguntas que bajan a las catacumbas. Literal."
+   ]
+  },
+  "erasmus_sal": {
+   "cast": "estudiante",
+   "name": "ERASMUS",
+   "zone": "salamanca",
+   "role": "joke",
+   "lines": [
+    "Vine a aprender español y he aprendido «charro», «tapear» y «no hay huevos»."
+   ]
+  },
+  "pija_sal": {
+   "cast": "pija",
+   "name": "SEÑORA DE LA PLAZA MAYOR",
+   "zone": "salamanca",
+   "role": "melancholy",
+   "lines": [
+    "Desde que es siempre Día 1 nadie pasea. Solo se paga. Esta plaza era para dar vueltas."
+   ],
+   "after": [
+    "He dado tres vueltas a la plaza. Por gusto. Qué raro y qué bonito."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:salamanca"
+   }
+  },
+  "camarero_sal": {
+   "cast": "camarero",
+   "name": "CAMARERO",
+   "zone": "salamanca",
+   "role": "hint_dungeon",
+   "lines": [
+    "En la gasolinera de la carretera no te venden ni aire. La familia del bazar lo acapara todo."
+   ]
+  },
+  "leyenda_sal": {
+   "cast": "opositor",
+   "name": "BIBLIOTECARIO",
+   "zone": "salamanca",
+   "role": "lore",
+   "lines": [
+    "En un códice pone que el sello del Kilómetro Cero se renueva el día uno de cada mes. Con un pago."
+   ]
+  },
+  "conductor_sal": {
+   "cast": "camionero",
+   "name": "CONDUCTOR",
+   "zone": "salamanca",
+   "role": "hint_next",
+   "lines": [
+    "Con carnet llegas a la costa en nada. La costa de Levante, que allí también tienen lío con unos barcos."
+   ]
+  },
+  "quiosco_sal": {
+   "cast": "quiosquero",
+   "name": "LIBRERÍA-QUIOSCO",
+   "zone": "salamanca",
+   "role": "shop",
+   "lines": [
+    "Tests de autoescuela resueltos. Los resolvió mi primo. Suspendió."
+   ],
+   "shop": [
+    "tortilla",
+    "horchata",
+    "botiquin",
+    "cafe",
+    "tupper"
+   ]
+  },
+  "farma_sal": {
+   "cast": "farmaceutica",
+   "name": "FARMACÉUTICA DE GUARDIA",
+   "zone": "salamanca",
+   "role": "farmacia",
+   "lines": [
+    "Os apunto en el libro. Vuelve con salud, que la salud no se alquila."
+   ],
+   "heal": true,
+   "save": true,
+   "ritual": "xpToNext"
+  },
+  "pescador_tv": {
+   "cast": "vecino",
+   "name": "PESCADOR",
+   "zone": "torrevieja",
+   "role": "hint_dungeon",
+   "lines": [
+    "Nano, el Almirante tiene la flota en la Laguna Rosa. La sal cruje: si pisas mal, al agua."
+   ],
+   "after": [
+    "Xe, ¡los barcos han vuelto! Esta noche hay fiesta en el puerto."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:torrevieja"
+   }
+  },
+  "crupier_tv": {
+   "cast": "crupier",
+   "name": "CRUPIER",
+   "zone": "torrevieja",
+   "role": "hint_dungeon",
+   "lines": [
+    "Rodolfo sabe la ruta a la Laguna. Pero no la suelta sin ganar una mano."
+   ]
+  },
+  "señora_paseo": {
+   "cast": "abuela",
+   "name": "SEÑORA DEL PASEO",
+   "zone": "torrevieja",
+   "role": "melancholy",
+   "lines": [
+    "Cuántos chavales han corrido por este paseo con un helado más grande que ellos."
+   ],
+   "after": [
+    "Qué buena pandilla traéis. Qué bien se os ve."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:torrevieja"
+   }
+  },
+  "bañista_tv": {
+   "cast": "turista",
+   "name": "BAÑISTA",
+   "zone": "torrevieja",
+   "role": "joke",
+   "lines": [
+    "Treinta y ocho grados y el decreto dice que el baño se reserva con cita previa."
+   ],
+   "after": [
+    "¡Me he bañado sin cita! Me siento como un pirata."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:torrevieja"
+   }
+  },
+  "leyenda_tv": {
+   "cast": "vecino",
+   "name": "MARINERO VIEJO",
+   "zone": "torrevieja",
+   "role": "lore",
+   "lines": [
+    "Juré ver una baldosa brillar bajo la Laguna Rosa. Desde entonces no bebo. Bueno, menos."
+   ]
+  },
+  "piloto_tv": {
+   "cast": "oficinista",
+   "name": "AZAFATA DE TIERRA",
+   "zone": "torrevieja",
+   "role": "hint_next",
+   "lines": [
+    "Desde el puerto sale un barco al aeropuerto. Y de ahí, vuelos low-cost a la otra punta del mundo."
+   ]
+  },
+  "quiosco_tv": {
+   "cast": "quiosquero",
+   "name": "CHIRINGUITO",
+   "zone": "torrevieja",
+   "role": "shop",
+   "lines": [
+    "Horchata, tupper y crema solar. La crema, de verdad, que aquí el sol no perdona."
+   ],
+   "shop": [
+    "tortilla",
+    "horchata",
+    "botiquin",
+    "cafe",
+    "tupper"
+   ]
+  },
+  "farma_tv": {
+   "cast": "farmaceutica",
+   "name": "FARMACÉUTICA DE GUARDIA",
+   "zone": "torrevieja",
+   "role": "farmacia",
+   "lines": [
+    "Os apunto en el libro. Vuelve con salud, que la salud no se alquila."
+   ],
+   "heal": true,
+   "save": true,
+   "ritual": "xpToNext"
+  },
+  "albañil_bali": {
+   "cast": "vecino",
+   "name": "ALBAÑIL",
+   "zone": "bali",
+   "role": "hint_dungeon",
+   "lines": [
+    "Every afternoon, lluvia. The plans fly away. Los planos se los llevan al arrecife, boss."
+   ],
+   "after": [
+    "Today no rain! Hoy pintamos. Mañana… también lluvia, seguro."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:bali"
+   }
+  },
+  "moto_bali": {
+   "cast": "repartidor",
+   "name": "CHICO DE LAS MOTOS",
+   "zone": "bali",
+   "role": "hint_dungeon",
+   "lines": [
+    "Moto, cheap cheap. Os la alquilo. Sal antes de que salga el sol y para cada 40 minutos, ok?"
+   ],
+   "setFlag": "veh:moto"
+  },
+  "buceadora": {
+   "cast": "turista",
+   "name": "BUCEADORA",
+   "zone": "bali",
+   "role": "hint_dungeon",
+   "lines": [
+    "En el arrecife hay tortugas y caballitos de mar. Y burbujas: cógelas o te quedas sin aire."
+   ]
+  },
+  "expat_bali": {
+   "cast": "hipster",
+   "name": "EXPAT DE MADRID",
+   "zone": "bali",
+   "role": "melancholy",
+   "lines": [
+    "Llevo tres años aquí. A veces sueño con un bocata de calamares y me despierto llorando."
+   ],
+   "after": [
+    "Me habéis traído un bocata. Frío. Es el mejor de mi vida."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:bali"
+   }
+  },
+  "vecina_villa": {
+   "cast": "vecina",
+   "name": "VECINA DE LA VILLA",
+   "zone": "bali",
+   "role": "joke",
+   "lines": [
+    "Esa villa lleva «casi terminada» desde que llegué. Ya es patrimonio de la isla."
+   ],
+   "after": [
+    "¡Han puesto la puerta! …Al revés, pero puerta."
+   ],
+   "afterIf": {
+    "flag": "chapterBossBeaten:bali"
+   }
+  },
+  "leyenda_bali": {
+   "cast": "abuela",
+   "name": "ANCIANA DEL ARROZAL",
+   "zone": "bali",
+   "role": "lore",
+   "lines": [
+    "La isla también tiene suelo sagrado. Un turista se llevó una piedra. «Para devolverla», dijo."
+   ]
+  },
+  "monos_bali": {
+   "cast": "chaval",
+   "name": "NIÑO DEL ACANTILADO",
+   "zone": "bali",
+   "role": "hint_next",
+   "lines": [
+    "Los monos del templo lo roban todo: gafas, móviles, planos. Hasta una baldosa, dicen."
+   ]
+  },
+  "quiosco_bali": {
+   "cast": "quiosquero",
+   "name": "WARUNG",
+   "zone": "bali",
+   "role": "shop",
+   "lines": [
+    "Nasi goreng, café and sunscreen. Precio de amigo. Amigo de verdad, no como el de Rufo."
+   ],
+   "shop": [
+    "tortilla",
+    "horchata",
+    "botiquin",
+    "cafe",
+    "tupper",
+    "cana_infinita"
+   ]
+  },
+  "farma_bali": {
+   "cast": "farmaceutica",
+   "name": "APOTEK",
+   "zone": "bali",
+   "role": "farmacia",
+   "lines": [
+    "Os apunto en el libro. Vuelve con salud… la salud no se alquila, ni aquí."
+   ],
+   "heal": true,
+   "save": true,
+   "ritual": "xpToNext"
+  },
+  "recluta_guitarra": {
+   "cast": "decreto",
+   "name": "RECLUTA CON GUITARRA",
+   "zone": "lavapies",
+   "lines": [
+    "DECRETO Nº 3: esta guitarra queda requisada por exceso de acordes.",
+    "¿La quieres? Gánamela. Pero en silencio."
+   ],
+   "trainer": {
+    "party": [
+     [
+      "mimo",
+      18
+     ],
+     [
+      "vapin",
+      18
+     ]
+    ],
+    "win": [
+     "Toma la guitarra. Desafina, que lo sepas."
+    ]
+   },
+   "after": [
+    "Me mandaron a vigilar el silencio. Se oye todo, oye."
+   ]
+  },
+  "recluta_altavoz": {
+   "cast": "decreto",
+   "name": "RECLUTA CON ALTAVOZ",
+   "zone": "lavapies",
+   "lines": [
+    "Este altavoz hace pum-pum. El decreto dice que pum-pum no.",
+    "Lo tengo apagado. Bueno, casi."
+   ],
+   "trainer": {
+    "party": [
+     [
+      "camionete",
+      18
+     ],
+     [
+      "ratonbar",
+      18
+     ]
+    ],
+    "win": [
+     "Llévatelo. Me estaba dando ganas de bailar y eso no puede ser."
+    ]
+   },
+   "after": [
+    "¿Eso que suena es Vera? Pues… no está mal."
+   ]
+  },
+  "recluta_trompeta": {
+   "cast": "decreto",
+   "name": "RECLUTA CON TROMPETA",
+   "zone": "lavapies",
+   "lines": [
+    "Trompeta de charanga: requisada en la Nave de Saúl.",
+    "Sopla y te multo. No soples y también."
+   ],
+   "trainer": {
+    "party": [
+     [
+      "charquito",
+      19
+     ],
+     [
+      "climatin",
+      19
+     ]
+    ],
+    "win": [
+     "La trompeta, para la charanga. Yo me voy a pensar en mi vida."
+    ]
+   },
+   "after": [
+    "Me han dicho que en los pueblos la charanga es sagrada. Lo apunto."
+   ]
+  },
+  "barril_1": {
+   "cast": "decreto",
+   "name": "RECLUTA CON BARRIL",
+   "zone": "sala_sotano",
+   "lines": [
+    "Este barril es de la Nave de Saúl. Era. Ahora es del decreto."
+   ],
+   "countOnce": {
+    "c": "barriles",
+    "label": "Barriles de Saúl",
+    "lines": [
+     "Vale, vale, llévate el barril. Pesa más que el decreto."
+    ]
+   },
+   "after": [
+    "Sin barril. Sin música. Sin plan."
+   ]
+  },
+  "barril_2": {
+   "cast": "decreto",
+   "name": "RECLUTA CON BARRIL",
+   "zone": "sala_sotano",
+   "lines": [
+    "Este barril es de la Nave de Saúl. Era. Ahora es del decreto."
+   ],
+   "countOnce": {
+    "c": "barriles",
+    "label": "Barriles de Saúl",
+    "lines": [
+     "Vale, vale, llévate el barril. Pesa más que el decreto."
+    ]
+   },
+   "after": [
+    "Sin barril. Sin música. Sin plan."
+   ]
+  },
+  "barril_3": {
+   "cast": "decreto",
+   "name": "RECLUTA CON BARRIL",
+   "zone": "sala_sotano",
+   "lines": [
+    "Este barril es de la Nave de Saúl. Era. Ahora es del decreto."
+   ],
+   "countOnce": {
+    "c": "barriles",
+    "label": "Barriles de Saúl",
+    "lines": [
+     "Vale, vale, llévate el barril. Pesa más que el decreto."
+    ]
+   },
+   "after": [
+    "Sin barril. Sin música. Sin plan."
+   ]
+  },
+  "bodeguero": {
+   "cast": "abuelo",
+   "name": "BODEGUERO DEL MERCADO",
+   "zone": "tetuan",
+   "lines": [
+    "La última botella de orujo Legendario del mercado. Me la guardaba para un patriarca de pueblo.",
+    "¿Vais al norte con la furgo? Lleváosla. Allí sin orujo no se entra."
+   ],
+   "showIf": "veh:furgo",
+   "give": {
+    "keyItem": "ron_legendario"
+   },
+   "after": [
+    "Saludad al Patriarca. Decidle que el del mercado no se olvida."
+   ]
+  },
+  "conductor_furgo": {
+   "cast": "camionero",
+   "name": "EL DE LOS COCHES COMPARTIDOS",
+   "zone": "carretera",
+   "lines": [
+    "La furgo es vuestra. Al norte, Valdecaldera. Al oeste, Salamanca. Al sureste, la costa.",
+    "Sin Orujo Legendario el Patriarca no os deja ni aparcar. El bodeguero de Tetuán guarda una botella."
+   ],
+   "role": "hint_next",
+   "after": [
+    "Si veis un coche con el capó abierto, ese es el de Lola. Ya viaja con vosotros, ¿no?"
+   ],
+   "afterIf": {
+    "flag": "ch4:lola"
+   }
+  },
+  "mercadillo": {
+   "cast": "vecina",
+   "name": "MERCADILLO DE CARRETERA",
+   "zone": "carretera",
+   "lines": [
+    "Pijamas de invierno, majos. En Valdecaldera por la noche hace un frío que pela.",
+    "Os doy uno de muestra. Y un paquete para repartir, que allí nadie se trae."
+   ],
+   "give": {
+    "keyItem": "pijama"
+   },
+   "after": [
+    "¿Qué tal el pijama? Es de franela de la buena."
+   ]
+  },
+  "material": {
+   "cast": "camionero",
+   "name": "ALMACÉN MAYORISTA",
+   "zone": "carretera",
+   "lines": [
+    "¿Material para la sede de la peña? Sacos, ladrillos y una hormigonera que canta.",
+    "Llevadlo, que esa obra es famosa: no se acaba nunca."
+   ],
+   "give": {
+    "item": "tortilla",
+    "qty": 2
+   },
+   "after": [
+    "Cada noche se deshace, dicen. Yo vendo igual."
+   ]
+  },
+  "gasolinero": {
+   "cast": "vecino",
+   "name": "GASOLINERO",
+   "zone": "carretera",
+   "lines": [
+    "Desde que todo va con cita previa, aquí solo para la furgo y algún despistado.",
+    "Por la noche se oye una charanga hacia el norte. Eso es Valdecaldera, seguro."
+   ],
+   "role": "hint_dungeon",
+   "after": [
+    "Dicen que en un Bazar de esta carretera cobran hasta el aire. Ojo."
+   ],
+   "afterIf": {
+    "flag": "ch5:giro"
+   }
+  },
+  "lola_carretera": {
+   "cast": "lola",
+   "name": "LOLA",
+   "zone": "carretera",
+   "lines": [
+    "*junto a un coche con el capó abierto* Oye, ¿vais para el norte? Se me ha muerto el coche en plena carretera.",
+    "Soy Lola. Programo y cazo bugs. Arreglar coches no: en mi máquina funcionaba.",
+    "¿Una furgo llena de gente rara salvando Madrid? Qué cosa más de película. Me subo."
+   ],
+   "setFlag": "ch4:lola"
+  },
+  "maestra_fantasma": {
+   "cast": "abuela",
+   "name": "MAESTRA DE OTRO SIGLO",
+   "zone": "escuelas",
+   "lines": [
+    "Silencio en clase. La pizarra pone deberes y la obra se borra cada noche.",
+    "Lo que borra la obra está abajo, en el sótano. Suma partidas y nunca resta."
+   ],
+   "after": [
+    "Por fin una cuenta que cuadra. Podéis salir al recreo."
+   ],
+   "afterIf": {
+    "flag": "boss:presupuesto"
+   }
+  },
+  "julian_penafria": {
+   "cast": "julian",
+   "name": "JULIÁN «EL GORRÓN»",
+   "zone": "penafria",
+   "lines": [
+    "*con la cuchara en la caldereta* Solo pruebo si está de sal. Solo miro."
+   ],
+   "countOnce": {
+    "c": "rata",
+    "label": "Comidas a Julián",
+    "lines": [
+     "*le das un bocata* Esto es amistad, Nico. De la buena."
+    ]
+   }
+  },
+  "julian_sol": {
+   "cast": "julian",
+   "name": "JULIÁN «EL GORRÓN»",
+   "zone": "sol",
+   "lines": [
+    "Sol vallado y yo con hambre. ¿Lleváis algo? Solo miro."
+   ],
+   "countOnce": {
+    "c": "rata",
+    "label": "Comidas a Julián",
+    "lines": [
+     "*se come tu bocata en dos bocados* Esto no lo cubre el decreto."
+    ]
+   }
+  },
+  "tienda_km0": {
+   "cast": "quiosquero",
+   "name": "TIENDA DEL KILÓMETRO CERO",
+   "zone": "sol",
+   "lines": [
+    "Lo mejor de Madrid para la Torre. Caro, porque es Día 1. Pero bueno."
+   ],
+   "showIf": "boss:coronel_monzon",
+   "role": "shop",
+   "shop": [
+    "tupper",
+    "cafe",
+    "cana_infinita",
+    "horchata",
+    "farola_castiza",
+    "tablet_oro",
+    "cascos_oro",
+    "capa_chulapo",
+    "tapa_alcantarilla",
+    "parpusa"
+   ]
+  },
+  "julian_salamanca": {
+   "cast": "julian",
+   "name": "JULIÁN «EL GORRÓN»",
+   "zone": "salamanca",
+   "lines": [
+    "Dicen que aquí los estudiantes cenan de tupper. Vengo de oyente."
+   ],
+   "countOnce": {
+    "c": "rata",
+    "label": "Comidas a Julián",
+    "lines": [
+     "*se come el tupper entero* Sobresaliente. Cum laude."
+    ]
+   }
+  },
+  "contable_puerto": {
+   "cast": "becario",
+   "name": "CONTABLE DEL PUERTO",
+   "zone": "torrevieja",
+   "lines": [
+    "Fermín me ha dejado su libreta de cuentas. Tiene más tachones que números.",
+    "¿Me ayudáis a cuadrarla? Si sale, los barcos tienen fondo para zarpar."
+   ],
+   "quiz": {
+    "flag": "q:bote_ok",
+    "need": 3,
+    "qs": [
+     [
+      "Dos barcos, 20 personas y 1.000 € de bote. ¿Cuánto pone cada uno?",
+      [
+       "50 €",
+       "46 €",
+       "57,50 €"
+      ],
+      0
+     ],
+     [
+      "Uno paga el sábado y el límite era el viernes. El 10 % de 50 € es…",
+      [
+       "5 €",
+       "10 €",
+       "Lo que diga Fermín"
+      ],
+      0
+     ],
+     [
+      "Si Fermín organiza y no se paga a sí mismo, ¿cuántos pagos recibe?",
+      [
+       "20",
+       "19",
+       "10"
+      ],
+      1
+     ]
+    ],
+    "win": [
+     "¡Cuadra al céntimo! Fermín va a llorar de alegría. O a cobrar intereses."
+    ],
+    "fail": [
+     "No cuadra. Fermín dice que así no zarpa ni una barca de pedales."
+    ]
+   },
+   "after": [
+    "Libreta cerrada. El que no pague antes del viernes, a nado."
+   ]
+  },
+  "julian_tv": {
+   "cast": "julian",
+   "name": "JULIÁN «EL GORRÓN»",
+   "zone": "torrevieja",
+   "lines": [
+    "Me he colado en tres paellas del paseo. En ninguna me han preguntado. Me encanta la costa."
+   ],
+   "countOnce": {
+    "c": "rata",
+    "label": "Comidas a Julián",
+    "lines": [
+     "*le das un bocata de calamares* ¿De Madrid? Se nota. Gracias, Nico."
+    ]
+   }
+  },
+  "marinero_laguna": {
+   "cast": "vecino",
+   "name": "SALINERO",
+   "zone": "laguna",
+   "lines": [
+    "La sal cruje bajo los pies. Si cruje mucho, no sigáis por ahí, que hay agua debajo.",
+    "El barco del Almirante está al fondo, encallado entre montañas de sal rosa."
+   ],
+   "after": [
+    "La laguna vuelve a ser rosa y no gris. Qué cosas."
+   ],
+   "afterIf": {
+    "flag": "boss:almirante"
+   }
+  },
+  "guia_buceo": {
+   "cast": "turista",
+   "name": "GUÍA DE BUCEO",
+   "zone": "arrecife",
+   "lines": [
+    "¡Lo habéis cruzado! Tortugas, caballitos de mar y ni un decreto.",
+    "El acantilado de los monos está arriba. El Coronel se esconde en el templo."
+   ],
+   "setFlag": "boss:arrecife_done",
+   "after": [
+    "Volved cuando queráis. El arrecife no cobra entrada."
+   ]
+  },
+  "plano_1": {
+   "cast": "vecina",
+   "name": "VENDEDORA DE COCOS",
+   "zone": "bali",
+   "lines": [
+    "Esto se lo llevó el viento. ¿Es vuestro? Tiene dibujada una villa sin tejado."
+   ],
+   "countOnce": {
+    "c": "planos",
+    "label": "Planos de la villa",
+    "lines": [
+     "Tomad el plano. Que la terminen, por favor."
+    ]
+   },
+   "after": [
+    "Ojalá esa villa tenga tejado algún día."
+   ]
+  },
+  "plano_2": {
+   "cast": "skater",
+   "name": "SURFISTA",
+   "zone": "bali",
+   "lines": [
+    "Esto se lo llevó el viento. ¿Es vuestro? Tiene dibujada una villa sin tejado."
+   ],
+   "countOnce": {
+    "c": "planos",
+    "label": "Planos de la villa",
+    "lines": [
+     "Tomad el plano. Que la terminen, por favor."
+    ]
+   },
+   "after": [
+    "Ojalá esa villa tenga tejado algún día."
+   ]
+  },
+  "plano_3": {
+   "cast": "chaval",
+   "name": "NIÑA DEL ARROZAL",
+   "zone": "bali",
+   "lines": [
+    "Esto se lo llevó el viento. ¿Es vuestro? Tiene dibujada una villa sin tejado."
+   ],
+   "countOnce": {
+    "c": "planos",
+    "label": "Planos de la villa",
+    "lines": [
+     "Tomad el plano. Que la terminen, por favor."
+    ]
+   },
+   "after": [
+    "Ojalá esa villa tenga tejado algún día."
+   ]
+  },
+  "plano_4": {
+   "cast": "turista",
+   "name": "BUCEADOR PERDIDO",
+   "zone": "arrecife",
+   "lines": [
+    "Esto se lo llevó el viento. ¿Es vuestro? Tiene dibujada una villa sin tejado."
+   ],
+   "countOnce": {
+    "c": "planos",
+    "label": "Planos de la villa",
+    "lines": [
+     "Tomad el plano. Que la terminen, por favor."
+    ]
+   },
+   "after": [
+    "Ojalá esa villa tenga tejado algún día."
+   ]
+  },
+  "plano_5": {
+   "cast": "abuelo",
+   "name": "MONJE DEL TEMPLO",
+   "zone": "templo_monos",
+   "lines": [
+    "Esto se lo llevó el viento. ¿Es vuestro? Tiene dibujada una villa sin tejado."
+   ],
+   "countOnce": {
+    "c": "planos",
+    "label": "Planos de la villa",
+    "lines": [
+     "Tomad el plano. Que la terminen, por favor."
+    ]
+   },
+   "after": [
+    "Ojalá esa villa tenga tejado algún día."
+   ]
+  },
+  "julian_bali": {
+   "cast": "julian",
+   "name": "JULIÁN «EL GORRÓN»",
+   "zone": "bali",
+   "lines": [
+    "Al otro lado del mundo y sigo sin nevera propia. El nasi goreng de aquí, de diez."
+   ],
+   "countOnce": {
+    "c": "rata",
+    "label": "Comidas a Julián",
+    "lines": [
+     "*se come tu bocata mirando el mar* Esto es vivir, Nico."
+    ]
+   }
+  },
+  "julian_lav": {
+   "cast": "julian",
+   "name": "JULIÁN «EL GORRÓN»",
+   "zone": "lavapies",
+   "lines": [
+    "En Lavapiés la comida de los demás está riquísima. Solo miro."
+   ],
+   "countOnce": {
+    "c": "rata",
+    "label": "Comidas a Julián",
+    "lines": [
+     "*se come tu bocata* Lo apunto en la cuenta. A tu nombre."
+    ]
+   }
+  },
+  "julian_torre": {
+   "cast": "julian",
+   "name": "JULIÁN Y SU FANTASMÍN",
+   "zone": "torre",
+   "lines": [
+    "*sopla una pompa; de la pompa sale un fantasmita que señala arriba* Os guía él. Yo me quedo con la merienda.",
+    "Cada planta es un mes. Arriba del todo, el Día Uno."
+   ],
+   "countOnce": {
+    "c": "rata",
+    "label": "Comidas a Julián",
+    "lines": [
+     "*se come tu último bocata* Para el camino. El mío."
+    ]
+   }
+  },
+  "eco_enero": {
+   "cast": "vecina",
+   "name": "ECO DE ENERO",
+   "zone": "torre",
+   "lines": [
+    "Propósitos de año nuevo cancelados: gimnasio, idiomas, «este año sí»."
+   ],
+   "after": [
+    "Este año sí. De verdad."
+   ],
+   "afterIf": {
+    "flag": "fin"
+   }
+  },
+  "eco_agosto": {
+   "cast": "turista",
+   "name": "ECO DE AGOSTO",
+   "zone": "torre",
+   "lines": [
+    "Vacaciones canceladas por decreto. Las maletas siguen hechas."
+   ],
+   "after": [
+    "¡Nos vamos a la playa!"
+   ],
+   "afterIf": {
+    "flag": "fin"
+   }
+  },
+  "ariel_moncloa": {
+   "cast": "ariel",
+   "name": "ARIEL",
+   "zone": "moncloa",
+   "lines": [
+    "Ya no reviso decretos. Ahora reviso documentos normales. Tráeme este. Tres veces."
+   ],
+   "showIf": "boss:ariel",
+   "quest": "sq_revision",
+   "setFlagIf": [
+    {
+     "when": true,
+     "flag": "rev:1",
+     "lines": [
+      "Primera revisión: falta una tilde. Vuelve."
+     ]
+    },
+    {
+     "when": {
+      "flag": "rev:1"
+     },
+     "flag": "rev:2",
+     "lines": [
+      "Segunda: la tilde está, pero me pone nervioso. Vuelve."
+     ]
+    },
+    {
+     "when": {
+      "flag": "rev:2"
+     },
+     "flag": "rev:3",
+     "lines": [
+      "Tercera. …Está bien. Lo he revisado tres veces. Aún no estoy tranquilo, pero está bien."
+     ]
+    }
+   ],
+   "after": [
+    "Respira. Yo también lo intento."
+   ]
+  },
+  "faro_estudiante": {
+   "cast": "estudiante",
+   "name": "ESTUDIANTE DE MONCLOA",
+   "zone": "moncloa",
+   "lines": [
+    "Desde el Faro se ve todo Madrid. Hasta las colas de Sol."
+   ]
+  },
+  "faro_runner": {
+   "cast": "runner",
+   "name": "CORREDORA DEL PARQUE",
+   "zone": "moncloa",
+   "lines": [
+    "El parque del Oeste es mío a las siete. Luego es de los perros."
+   ]
+  },
+  "cadena_favores": {
+   "cast": "estudiante",
+   "name": "CADENA DE FAVORES",
+   "zone": "chamberi",
+   "lines": [
+    "Somos la Cadena de Favores: das algo, te dan algo mejor. Empieza con este dorsal: a Ivo.",
+    "Ocho pasos por todo Madrid y más allá. Al final, un orujo que abre puertas y un pase que abre todas."
+   ],
+   "quest": "sq_cadena",
+   "setFlagIf": {
+    "when": {
+     "flag": "cadena:7"
+    },
+    "flag": "cadena:8",
+    "lines": [
+     "¡Ocho de ocho! Aquí tenéis: el Orujo Legendario de la cadena y un Pase VIP."
+    ]
+   }
+  },
+  "jun_usera": {
+   "cast": "vecina",
+   "name": "VECINA DE USERA",
+   "zone": "usera",
+   "lines": [
+    "En Usera se come el mejor dim sum de Madrid. Y la cola, la mejor organizada."
+   ],
+   "role": "joke"
+  },
+  "usera_abuelo": {
+   "cast": "abuelo",
+   "name": "ABUELO DEL PUENTE",
+   "zone": "usera",
+   "lines": [
+    "Del otro lado del río está Lavapiés. Antes cruzaba con la bici. Ahora con cita previa."
+   ],
+   "role": "melancholy"
+  },
+  "carrera": {
+   "cast": "runner",
+   "name": "CORREDOR DEL SÁBADO",
+   "zone": "retiro",
+   "lines": [
+    "¿Tú vas a correr la carrera del sábado? Con esas zapatillas no llegas ni al Ariel Caído."
+   ],
+   "trainer": {
+    "party": [
+     [
+      "ardillon",
+      25
+     ],
+     [
+      "gaviota",
+      25
+     ]
+    ],
+    "win": [
+     "Me has ganado. Ivo estará contento. O celoso."
+    ]
+   },
+   "after": [
+    "Revancha el sábado que viene."
+   ]
+  },
+  "verbena_leandro": {
+   "cast": "leandro",
+   "name": "LEANDRO",
+   "zone": "penafria",
+   "lines": [
+    "Prometí una verbena y la hay, socio.",
+    "Socio, el mejor ROI de mi vida es esta peña."
+   ],
+   "showIf": "campeon",
+   "hideIf": "nunca"
+  },
+  "verbena_vera": {
+   "cast": "vera",
+   "name": "VERA",
+   "zone": "penafria",
+   "lines": [
+    "¡Pon salsa! …No, espera, que pincho yo. Mi vida, a bailar todos."
+   ],
+   "showIf": "campeon",
+   "hideIf": "nunca"
+  },
+  "verbena_soraya": {
+   "cast": "soraya",
+   "name": "SORAYA",
+   "zone": "penafria",
+   "lines": [
+    "Dame un momentito que os explico el rebalanceo de la tarta: más para Leandro, que invierte."
+   ],
+   "showIf": "campeon",
+   "hideIf": "nunca"
+  },
+  "verbena_fermin": {
+   "cast": "fermin",
+   "name": "FERMÍN",
+   "zone": "penafria",
+   "lines": [
+    "Cuentas de la fiesta cuadradas al céntimo. El que no pague antes del lunes, un 10 %."
+   ],
+   "showIf": "campeon",
+   "hideIf": "nunca"
+  },
+  "verbena_teo": {
+   "cast": "teo",
+   "name": "TEO",
+   "zone": "penafria",
+   "lines": [
+    "La villa estará terminada el finde que viene. Esta vez sí. Palabra de arquitecto."
+   ],
+   "showIf": "campeon",
+   "hideIf": "nunca"
+  },
+  "verbena_beni": {
+   "cast": "beni",
+   "name": "BENI",
+   "zone": "penafria",
+   "lines": [
+    "Me han pedido seis bailes. He dicho que sí a los seis. Y a uno que no me pidió nadie."
+   ],
+   "showIf": "campeon",
+   "hideIf": "nunca"
+  },
+  "verbena_julian": {
+   "cast": "julian",
+   "name": "JULIÁN «EL GORRÓN»",
+   "zone": "penafria",
+   "lines": [
+    "*con tu trozo de tarta* ¿Esto era tuyo? Solo miro."
+   ],
+   "showIf": "campeon",
+   "hideIf": "nunca"
+  },
+  "verbena_octavio": {
+   "cast": "octavio",
+   "name": "OCTAVIO",
+   "zone": "penafria",
+   "lines": [
+    "He alineado los vasos. Y me quedo hasta el final. Sin decreto."
+   ],
+   "showIf": "campeon",
+   "hideIf": "nunca"
+  },
+  "verbena_hugo": {
+   "cast": "hugo",
+   "name": "HUGO",
+   "zone": "penafria",
+   "lines": [
+    "Mejor.",
+    "…Ha estado bien."
+   ],
+   "showIf": "campeon",
+   "hideIf": "nunca"
+  },
+  "verbena_lola": {
+   "cast": "lola",
+   "name": "LOLA",
+   "zone": "penafria",
+   "lines": [
+    "Esto es el último capítulo de la serie: todos juntos, música y comida.",
+    "Esto va directo al changelog."
+   ],
+   "showIf": "campeon",
+   "hideIf": "nunca"
+  },
+  "verbena_alba": {
+   "cast": "alba",
+   "name": "ALBA",
+   "zone": "penafria",
+   "lines": [
+    "He revisado el acta de la verbena. Por una vez, todo en orden."
+   ],
+   "showIf": "campeon",
+   "hideIf": "nunca"
+  },
+  "verbena_peña": {
+   "cast": "vecina",
+   "name": "LA PEÑA",
+   "zone": "penafria",
+   "lines": [
+    "La sede está terminada. Casi. Falta pintar una pared, pero eso es tradición."
+   ],
+   "showIf": "campeon",
+   "hideIf": "nunca"
+  },
+  "verbena_casero": {
+   "cast": "casero",
+   "name": "DON ANSELMO",
+   "zone": "penafria",
+   "lines": [
+    "*ding dong* Muy buenas.",
+    "Día 1, campeón."
+   ],
+   "showIf": "campeon",
+   "hideIf": "nunca",
+   "setFlag": "fin:epilogo",
+   "after": [
+    "FIN. …Pero el recibo, el día 1, como siempre."
+   ]
+  }
+ },
+ "scenes": {
+  "intro": {
+   "trigger": true,
+   "lines": [
+    {
+     "cast": "cuco",
+     "text": "Buenas noches, Madrid… Soy Don Cuco, «El Cantor». No tengo micrófono propio, pero esta historia la canto yo."
+    },
+    {
+     "cast": "cuco",
+     "text": "Bajo la Puerta del Sol hay seis Baldosas que nadie ha visto y todos han pisado."
+    },
+    {
+     "cast": "cuco",
+     "text": "Son la chispa de Madrid: quedar sin avisar, improvisar, decir «venga, vamos»."
+    },
+    {
+     "cast": "nico",
+     "text": "Calle del Ladrillo 7. Tres noches sin dormir por el calor y una lista: 1. Recuperar las seis Baldosas."
+    },
+    {
+     "cast": "hugo",
+     "text": "Su compañero de piso, Hugo: pegado al portátil desde el amanecer."
+    },
+    {
+     "cast": "hugo",
+     "text": "Contesta con una palabra. Normalmente, «Visto.»"
+    },
+    {
+     "cast": "cuco",
+     "text": "Y hoy es Día 1… *nota sostenida* Madrid, ¡dale!"
+    }
+   ],
+   "after": {
+    "setFlags": [
+     "intro"
+    ]
+   }
+  },
+  "portal_grieta": {
+   "trigger": {
+    "flag": "talk:anselmo"
+   },
+   "lines": [
+    {
+     "cast": "casero",
+     "text": "…"
+    },
+    {
+     "cast": "nico",
+     "text": "¿Eso es la baldosa del portal? Está echando niebla."
+    },
+    {
+     "cast": "beni",
+     "text": "Tío, de la niebla salen bichos. ¿Vamos? Bueno, vamos. No sé decir que no."
+    }
+   ],
+   "after": {
+    "setFlags": [
+     "ch0:grieta"
+    ]
+   }
+  },
+  "fin_ch4": {
+   "trigger": {
+    "flag": "boss:presupuesto"
+   },
+   "lines": [
+    {
+     "cast": "nico",
+     "text": "Nunca más organizo nada."
+    },
+    {
+     "cast": "hugo",
+     "text": "*por videollamada* ¿No decías eso la última vez?"
+    },
+    {
+     "cast": "nico",
+     "text": "…Cena de la peña: 1. Leandro. 2. Soraya. 3. …"
+    }
+   ],
+   "after": {
+    "setFlags": [
+     "ch4:fin"
+    ]
+   }
+  },
+  "giro": {
+   "trigger": {
+    "flag": "boss:octavio"
+   },
+   "lines": [
+    {
+     "cast": "octavio",
+     "text": "Idiota. Yo no robaba las baldosas, las ESCONDÍA. Algo debajo de Sol se las quiere comer."
+    },
+    {
+     "cast": "comandante",
+     "text": "*aplausos lentos* Gracias por reunirlas, Nico. Decreto final: confiscadas."
+    },
+    {
+     "cast": "cuco",
+     "text": "Y bajo Sol despertó el Día Uno. En cada calendario de Madrid apareció un «1». Y ya no se fue."
+    },
+    {
+     "cast": "hugo",
+     "text": "Llevo meses con esto en el dashboard. Os pasé el link. Tomad: las llaves del Panda Dorado."
+    },
+    {
+     "cast": "nico",
+     "text": "…No tengo carnet."
+    },
+    {
+     "cast": "hugo",
+     "text": "Visto."
+    },
+    {
+     "cast": "octavio",
+     "text": "Voy con vosotros. No lo hago por vosotros: es que el desorden me da urticaria."
+    }
+   ],
+   "after": {
+    "setFlags": [
+     "ch5:giro"
+    ],
+    "removeKeyItems": [
+     "baldosa_1",
+     "baldosa_2",
+     "baldosa_3",
+     "baldosa_4"
+    ],
+    "giveKeyItems": [
+     "agenda_octavio"
+    ],
+    "worldState": "dia_uno"
+   }
+  },
+  "origen_torrevieja": {
+   "trigger": {
+    "flag": "enter:torrevieja"
+   },
+   "lines": [
+    {
+     "cast": "nico",
+     "text": "Mirad el mar. Un plan sin improvisar es solo una lista con vistas."
+    },
+    {
+     "cast": "soraya",
+     "text": "Ay, qué bonito. Dame un momentito que hago una story."
+    }
+   ],
+   "after": {
+    "setFlags": [
+     "ch7:origen"
+    ]
+   }
+  },
+  "baldosa_cero": {
+   "trigger": {
+    "all": [
+     {
+      "keyItem": "baldosa_1"
+     },
+     {
+      "keyItem": "baldosa_2"
+     },
+     {
+      "keyItem": "baldosa_3"
+     },
+     {
+      "keyItem": "baldosa_4"
+     },
+     {
+      "keyItem": "baldosa_5"
+     },
+     {
+      "keyItem": "baldosa_6"
+     },
+     {
+      "keyItem": "recibo_pagado"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "cast": "octavio",
+     "text": "Seis baldosas y un recibo pagado sobre la placa del Kilómetro Cero. Lo he calculado tres veces."
+    },
+    {
+     "cast": "cuco",
+     "text": "Y de la Puerta del Sol se alzó la Torre del Calendario, hecha con todos los planes cancelados de Madrid."
+    }
+   ],
+   "after": {
+    "giveKeyItems": [
+     "baldosa_cero"
+    ],
+    "setFlags": [
+     "ch9:torre"
+    ]
+   }
+  },
+  "hugo_se_une": {
+   "trigger": {
+    "flag": "enter:torre_6"
+   },
+   "lines": [
+    {
+     "cast": "hugo",
+     "text": "*cierra el portátil* Por una vez… improviso."
+    },
+    {
+     "cast": "beni",
+     "text": "¿Eso ha sido una frase de más de una palabra?"
+    },
+    {
+     "cast": "hugo",
+     "text": "Xd."
+    }
+   ],
+   "after": {
+    "setFlags": [
+     "ch9:hugo_improvisa"
+    ]
+   }
+  },
+  "final": {
+   "trigger": {
+    "flag": "boss:dia_uno_2"
+   },
+   "lines": [
+    {
+     "cast": "cuco",
+     "text": "Y el cielo volvió a ser azul Madrid."
+    },
+    {
+     "cast": "leandro",
+     "text": "¡Verbena en la sede de la Peña Los Cucharones! ¡He traído el barril! Inversión a fondo perdido, socio."
+    },
+    {
+     "cast": "vera",
+     "text": "¡Pon salsa!"
+    },
+    {
+     "cast": "soraya",
+     "text": "Esta tarta está mal rebalanceada, dame un momentito."
+    },
+    {
+     "cast": "fermin",
+     "text": "La cuenta de la verbena, cuadrada. Un 10 % para los rezagados."
+    },
+    {
+     "cast": "teo",
+     "text": "La villa, el finde que viene. Prometido."
+    },
+    {
+     "cast": "julian",
+     "text": "*con la boca llena* ¿De quién era este trozo?"
+    },
+    {
+     "cast": "octavio",
+     "text": "Los vasos no están alineados. Me quedo hasta el final igualmente."
+    },
+    {
+     "cast": "hugo",
+     "text": "Visto. …Ha estado bien."
+    },
+    {
+     "cast": "lola",
+     "text": "Qué capítulo final. Lo dejo en producción tal cual."
+    },
+    {
+     "cast": "nico",
+     "text": "Nunca más organizo nada. *escribe «1.» en una lista nueva*"
+    },
+    {
+     "cast": "casero",
+     "text": "*ding dong* Día 1, campeón."
+    }
+   ],
+   "after": {
+    "setFlags": [
+     "fin"
+    ],
+    "worldState": "normal"
+   }
+  },
+  "lola_se_une": {
+   "trigger": {
+    "flag": "ch4:lola"
+   },
+   "once": true,
+   "lines": [
+    {
+     "cast": "lola",
+     "text": "Os aviso: hoy vengo con el portátil cargado. Si hay que pelear, peleo. Si hay que empujar la furgo, también."
+    },
+    {
+     "cast": "beni",
+     "text": "¿Te apuntas así, sin más? ¡Como yo!"
+    },
+    {
+     "cast": "nico",
+     "text": "Bienvenido. Apúntate en la lista: 1. Nico. 2. Beni… ¿cuántos íbamos ya?"
+    },
+    {
+     "cast": "lola",
+     "text": "Esto es el tramo épico del viaje. En el capítulo que viene me sale un parche gordo."
+    }
+   ],
+   "after": {
+    "setFlags": [
+     "ch4:lola_viaja"
+    ]
+   }
+  }
+ },
+ "worldStates": {
+  "normal": {
+   "sky": "#87CEEB",
+   "shopMult": 1,
+   "encLvlBonus": 0
+  },
+  "dia_uno": {
+   "sky": "#8a8f99",
+   "shopMult": 1.25,
+   "encLvlBonus": 3,
+   "doorbellEverySec": 90
+  }
+ },
+ "todo": {
+  "newCast": [
+   "soraya",
+   "fermin",
+   "teo",
+   "julian",
+   "alba",
+   "mei",
+   "saul",
+   "ariel",
+   "bruno",
+   "cipriano",
+   "tio",
+   "elias",
+   "madre",
+   "tanis",
+   "rodolfo",
+   "rufo",
+   "gael",
+   "mauro",
+   "jun",
+   "ivo",
+   "patriarca"
+  ],
+  "newSpecies": [
+   "okupa",
+   "general_agenda",
+   "almirante",
+   "coronel_monzon",
+   "dia_uno"
+  ],
+  "removed": [
+   "STORY.badges",
+   "gimnasios gym_*",
+   "Liga/Alto Mando/Campeón",
+   "G.badges en JOINS"
+  ]
+ },
+ "partyChat": {
+  "casa": {
+   "nico": {
+    "before": "Tres noches sin dormir por el calor. Hoy tampoco, por lo que veo.",
+    "after": "Pues ya está. Nunca más bajo a un trastero. …¿Bajamos al de enfrente?"
+   },
+   "beni": {
+    "before": "¿Bajamos? Bueno… vale… dale.",
+    "after": "¿Has visto? Le he dicho que no al colchón. Bueno, se lo has dicho tú."
+   }
+  },
+  "tetuan": {
+   "nico": {
+    "before": "Un mercado sin improvisar es un supermercado. Hay que arreglar esto.",
+    "after": "Mira qué ruido. Esto sí es Tetuán."
+   },
+   "beni": {
+    "before": "La abuela del tercero me ha dado un caramelo. No sabía decirle que no.",
+    "after": "Me han invitado a tres cañas. He dicho que sí a las tres."
+   },
+   "leandro": {
+    "before": null,
+    "after": "Socio, invertir en ti ha sido lo mejor del trimestre. Y aún llego a la verbena."
+   }
+  },
+  "chamberi": {
+   "nico": {
+    "before": "Olavide sin terrazas es como yo sin lista: no funciona.",
+    "after": "¿Quedamos a las siete en Olavide? Ya, ya. Lo organizo yo."
+   },
+   "beni": {
+    "before": "El de la estación dice que hay niebla. Yo con niebla no veo ni el móvil.",
+    "after": "Julián se ha comido mi bocata. No he sabido decirle que no."
+   },
+   "leandro": {
+    "before": "Una estación que no aparece en el mapa. Activo infravalorado, socio.",
+    "after": "Un mapa del metro gratis es la mejor inversión del año. Coste: cero. Retorno: Madrid."
+   },
+   "soraya": {
+    "before": null,
+    "after": "Ay, mi amor, el algoritmo ya compra Calma otra vez. ¡Estamos en verde!"
+   }
+  },
+  "lavapies": {
+   "nico": {
+    "before": "Madrid sin música es una sala de espera.",
+    "after": "Esto. Esto es lo que había que salvar."
+   },
+   "beni": {
+    "before": "Si recupero la guitarra os toco algo. Si no, también, pero peor.",
+    "after": "Me he apuntado a cinco grupos de música esta noche. Ups."
+   },
+   "leandro": {
+    "before": "El silencio no cotiza, socio.",
+    "after": "Con este ritmo, el pasodoble de la verbena me sale solo."
+   },
+   "soraya": {
+    "before": "Dame un momentito que calculo la probabilidad de… vale, ya: alta. Vamos.",
+    "after": "¡A bailar! Yo de sevillanas, tú de lo que puedas."
+   },
+   "vera": {
+    "before": null,
+    "after": "Mi vida, Madrid vuelve a sonar. Ahora a ver quién baila con quién, que eso es lo mío."
+   }
+  },
+  "penafria": {
+   "nico": {
+    "before": "Un pueblo de los de verdad. Aquí una fiesta sin lista es un caos, y con lista también.",
+    "after": "Nunca más organizo nada. …Cena: 1. Leandro. 2. Soraya…"
+   },
+   "beni": {
+    "before": "Me han dado tres pijamas de invierno. ¿Me los pongo todos? Bueno, vale.",
+    "after": "He dormido con los tres pijamas. Ni un poquito de frío."
+   },
+   "leandro": {
+    "before": "Peña con sede propia: esto es ladrillo con alma, socio.",
+    "after": "Aquí montaría yo la verbena. Apúntalo."
+   },
+   "soraya": {
+    "before": "El presupuesto tiene drawdown infinito. Necesita un rebalanceo urgente.",
+    "after": "Me encanta este pueblo. ¿Hay casino? ¿No? Mejor."
+   },
+   "vera": {
+    "before": "Charanga y caldereta. Aquí la gente se empareja sola, mi vida.",
+    "after": "Ya he emparejado a dos de la peña. De nada."
+   },
+   "lola": {
+    "before": "¿Esto es la caldereta? Yo traigo el portátil y nos entendemos.",
+    "after": "Me apunto a la Peña Los Cucharones. Bueno, me lo pienso. Ya está pensado."
+   }
+  },
+  "sol": {
+   "nico": {
+    "before": "Octavio… ¿de verdad eres tú?",
+    "after": "Lo hacía por miedo. Eso también lo entiendo."
+   },
+   "beni": {
+    "before": "Ariel está ahí dentro. Me va a revisar la vida.",
+    "after": "Ariel me ha abrazado. Tres veces. Lo ha revisado."
+   },
+   "leandro": {
+    "before": "Sol vallado es mal negocio para todos.",
+    "after": "El cielo está gris factura. Esto no lo cubre ningún fondo."
+   },
+   "soraya": {
+    "before": "Simetría por todas partes. Mi algoritmo está cómodo y eso me asusta.",
+    "after": "Dame un momentito… no. No tengo nada que decir. Qué raro."
+   },
+   "vera": {
+    "before": "Aquí no suena nada. Ni el eco.",
+    "after": "Mi vida, hay que seguir. Llorar bailando también vale."
+   },
+   "lola": {
+    "before": "Un palacio lleno de bugs con corbata. Esto lo debuggeo yo.",
+    "after": "Octavio se rindió como villano de peli: con monólogo. Respeto."
+   }
+  },
+  "salamanca": {
+   "nico": {
+    "before": "Sin carnet. Tantos años improvisando y me para un test.",
+    "after": "Carnet. Ahora sí que no me para nadie."
+   },
+   "beni": {
+    "before": "Es el examinador. Os aviso: las preguntas son peores que él.",
+    "after": "El examinador dice que estoy más delgado. Mentira, pero le he dicho que sí."
+   },
+   "octavio": {
+    "before": "El test está mal ordenado. Lo reordeno y aprobamos, ¿estamos?",
+    "after": "Me quedo. Esta autoescuela necesita orden. Del bueno."
+   },
+   "leandro": {
+    "before": "El Bazar cobra hasta el aire. Modelo de negocio agresivo, socio.",
+    "after": "Gasolina a precio de amigo. Que es el mismo. Eso es economía de guerrilla."
+   },
+   "soraya": {
+    "before": "¿Coca-Cola a uno cincuenta? El margen es ofensivo.",
+    "after": "El Panda Dorado tiene un algoritmo de velocidad precioso."
+   },
+   "vera": {
+    "before": "Ciudad de estudiantes: aquí se liga en la biblioteca, mi vida.",
+    "after": "Ya tengo a la bibliotecaria con el conductor. Lo sé, soy buena."
+   },
+   "lola": {
+    "before": "¿Un test teórico? Pásenme el código fuente del examen y lo apruebo.",
+    "after": "Carnet conseguido. Igual yo manejo mejor el teclado que el volante."
+   }
+  },
+  "torrevieja": {
+   "nico": {
+    "before": "Mirad qué mar.",
+    "after": "Una lista menos. Hoy no apunto nada. Hoy miro el mar."
+   },
+   "beni": {
+    "before": "Tanis me ha abrazado y creo que me ha recolocado una vértebra.",
+    "after": "He dicho que sí al barco, a la paella y al karaoke. Me falta dormir."
+   },
+   "leandro": {
+    "before": "Aquí monté un chiringuito de horchata cripto. No preguntes.",
+    "after": "Un barco propio. El ROI emocional es altísimo."
+   },
+   "soraya": {
+    "before": "¡Un casino! No, no, no. Bueno, una manita. Para la misión.",
+    "after": "Hemos ganado a Rodolfo. El algoritmo y yo vamos a llorar un ratito."
+   },
+   "vera": {
+    "before": "Puerto, verano y barco. Aquí se empareja hasta el Almirante.",
+    "after": "Esta noche hay fiesta en el puerto y yo pincho."
+   },
+   "fermin": {
+    "before": null,
+    "after": "Chavales, estiramientos antes de subir al barco. El que no estire, a nado."
+   },
+   "lola": {
+    "before": "Mar, sol y un casino. Mi lista de pendientes no estaba preparada para esto.",
+    "after": "Le leí la cara a Rodolfo. Años de jugar a las cartas en el recreo."
+   }
+  },
+  "bali": {
+   "nico": {
+    "before": "Al otro lado del mundo y Don Anselmo seguro que llama el día 1.",
+    "after": "Una semana de finde. Todas las semanas. Me lo quedo como lema."
+   },
+   "beni": {
+    "before": "Quiero aprender a bucear. Bueno, ya me he apuntado.",
+    "after": "He visto una tortuga. Me ha mirado como diciendo «no sabes decir que no»."
+   },
+   "leandro": {
+    "before": "Villas sin terminar: riesgo de obra, socio. Pero qué vistas.",
+    "after": "Moreno y relajado. La verbena va a ser legendaria."
+   },
+   "soraya": {
+    "before": "Dame un momentito que miro la previsión… lluvia. Siempre lluvia.",
+    "after": "Ha parado de llover. El algoritmo dice que es un milagro estadístico."
+   },
+   "vera": {
+    "before": "Música en cada esquina. Aquí ya me quedo yo, mi vida.",
+    "after": "Fiesta de inauguración de la villa: yo pincho."
+   },
+   "fermin": {
+    "before": "Chavales, parada cada 40 minutos. Sin excusas.",
+    "after": "He hecho una lista de quién estira mañana antes de la moto. Faltan tres cuádriceps."
+   },
+   "teo": {
+    "before": null,
+    "after": "La villa está terminada. Casi. El finde que viene, del todo. Palabra."
+   },
+   "lola": {
+    "before": "Bali. Programo en la playa con monos mirando. Productividad cero, vistas diez.",
+    "after": "Villa terminada, casi. Como mi código: en producción, pero con pendientes."
+   }
+  },
+  "carretera": {
+   "nico": {
+    "before": "Furgo, carretera y una lista nueva. Nunca más organizo nada. Empezando mañana.",
+    "after": "Esta carretera ya me la sé de memoria."
+   },
+   "beni": {
+    "before": "Me he apuntado a conducir. Y a la playlist. Y a pagar la gasolina. Ups.",
+    "after": "He saludado a todas las vacas. Me han dicho que sí."
+   },
+   "lola": {
+    "before": "Kilómetros de trigo y ni un enchufe. Si se me muere el portátil, me muero yo.",
+    "after": "La furgo y yo ya somos un equipo. Le puse nombre."
+   }
+  },
+  "torre": {
+   "nico": {
+    "before": "Doce plantas de planes cancelados. Vamos a hacerlos todos.",
+    "after": "Ya está. Mañana, una lista nueva. Bueno, pasado."
+   },
+   "beni": {
+    "before": "Tengo miedo. Pero si me preguntáis si subo, digo que sí.",
+    "after": "¿Hay fiesta? Me apunto."
+   },
+   "hugo": {
+    "before": "Mejor.",
+    "after": "Ha estado bien."
+   },
+   "lola": {
+    "before": "Jefe final. Esto es el último episodio. Que no lo corten.",
+    "after": "Temporada completa. Sin bugs. Bueno, casi."
+   },
+   "soraya": {
+    "before": "Dame un momentito… no, ya no hay momentitos. ¡Vamos!",
+    "after": "El algoritmo dice cero por ciento de Día Uno. ¡Me encanta!"
+   }
+  }
+ },
+ "rituals": {
+  "farmacia": {
+   "save": true,
+   "heal": true,
+   "sayXpToNext": true,
+   "bye": "Vuelve con salud, que la salud no se alquila."
+  },
+  "chapterEnd": {
+   "cast": "cuco",
+   "pattern": "Y así acaba otro capítulo… con sentimiento."
+  },
+  "dia1": {
+   "cast": "casero",
+   "everyChapter": true
+  }
+ },
+ "writingRules": {
+  "maxLineChars": 110,
+  "maxLinesPerNpc": 3,
+  "hintRuleOfThree": true,
+  "source": "design/investigacion-jrpg.md"
+ }
+}

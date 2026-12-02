@@ -1,0 +1,15 @@
+{
+  "name": "madrid-leyendas-open",
+  "version": "1.0.0",
+  "description": "Open-source Madrid-flavoured turn-based RPG (Phaser + three.js) and the AI-assisted methodology behind it.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "serve": "python3 -m http.server 8080 -d site",
+    "build:guion": "bash tools/build-guion.sh",
+    "validate": "node tests/validate.mjs",
+    "test": "node tests/validate.mjs && node tests/rules-test.mjs && node tests/save-test.mjs && node tests/balance-sim.mjs",
+    "route": "node tests/route-capitulos.mjs"
+  },
+  "devDependencies": { "playwright": "^1.50.0" }
+}

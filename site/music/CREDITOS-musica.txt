@@ -1,0 +1,45 @@
+CRÉDITOS DE MÚSICA — Madrid Leyendas · Las Baldosas del Kilómetro Cero
+
+Música original instrumental generada con IA.
+Herramienta: Google Flow Music (flowmusic.app, Google Labs) — modo Compose, modelo Lyria 3.5, interruptor «Instrumental» activado.
+Fecha de generación: 27/11/2026.
+Posproceso: tools/make_music.py — recorte de silencio, bucle en compases enteros con fundido cruzado de 1 s en la costura, normalización a -16 LUFS (TP -1,5 dBTP), Opus 64 kbps estéreo en .ogg.
+Los prompts solo describen instrumentación, tempo, estilo y ambiente; no mencionan ningún juego, franquicia, compositor, artista ni canción.
+
+== title.ogg — «Leyendas de Madrid (Tema principal)»
+BPM pedido: 112 · Duración pedida: 1:15 · Modelo: Lyria 3.5 · id del clip: 8238f186-6924-4f13-9b61-55667be11e21
+Prompt exacto (la web le añade «, 112 bpm»): Heroic orchestral main theme, fully instrumental, no vocals. Bold brass fanfare melody over full strings and timpani with a Spanish castizo flavour: proud pasodoble rhythm with snare and cymbals, a lilting chotis swing in the middle section, bright castanets, glockenspiel sparkle and a short Spanish guitar flourish. Triumphant, uplifting, playful adventure feeling, clear memorable hummable melody, major key, cinematic retro RPG title-screen energy, big final cadence.
+
+== overworld.ogg — «Paseo por Madrid (Exploración)»
+BPM pedido: 104 · Duración pedida: 1:30 · Modelo: Lyria 3.5 · id del clip: 7c20bedc-17b1-4778-84a7-6c05b231e320
+Prompt exacto (la web le añade «, 104 bpm»): Cheerful exploration theme, fully instrumental, no vocals, seamless loopable background music. Light orchestral band with a street barrel-organ and accordion playing a bouncy chotis melody in a relaxed walking tempo, pizzicato strings, clarinet and flute countermelodies, soft tuba bass on the off-beats, light snare brushes and woodblock. Sunny old-town streets, playful, curious, gently humorous, major key, steady even groove from start to end with no big intro or fade-out, retro RPG overworld feel.
+
+== town.ogg — «Mi Barrio (Pueblo)»
+BPM pedido: 88 · Duración pedida: 1:30 · Modelo: Lyria 3.5 · id del clip: 91bcaf85-ea92-41f7-b7c4-960ff040f95e
+Prompt exacto (la web le añade «, 88 bpm»): Cozy neighbourhood theme, fully instrumental, no vocals, seamless loopable background music. Warm nylon-string Spanish guitar fingerpicking a gentle melody, soft legato strings, light piano chords, a little mandolin and soft hand percussion. Relaxed, homely, friendly, slow afternoon in a small plaza with neighbours chatting, major key, calm steady groove throughout with no big intro or fade-out, retro RPG town feel.
+
+== battle.ogg — «¡Combate! (Batalla)»
+BPM pedido: 152 · Duración pedida: 1:30 · Modelo: Lyria 3.5 · id del clip: ddb7603d-614c-4a02-9020-653bcfe50043
+Prompt exacto (la web le añade «, 152 bpm»): Energetic turn-based battle music, fully instrumental, no vocals, seamless loopable. Fast driving string ostinatos, punchy brass stabs and heroic horn melody, aggressive flamenco Spanish guitar rasgueo strumming, castanets and palmas handclaps, tight snare and tom drum patterns, slap bass. Tense, exciting, determined, minor key with heroic lifts, constant high energy from start to end with no slow intro or fade-out, retro RPG battle feel.
+
+== gym.ogg — «Duelo de Líder (Gimnasio)»
+BPM pedido: 160 · Duración pedida: 1:30 · Modelo: Lyria 3.5 · id del clip: 51c213a3-1c77-43db-ab72-d6a6987037a7
+Prompt exacto (la web le añade «, 160 bpm»): Intense boss battle music against a tough leader, fully instrumental, no vocals, seamless loopable. Heavy pounding taiko and orchestral percussion, low brass riffs, frantic staccato strings, distorted electric guitar doubling a flamenco Phrygian riff, fierce Spanish guitar rasgueo, cajón and castanets. Harder, darker and more intense than a normal battle, relentless driving energy from start to end with no slow intro or fade-out, minor key, retro RPG boss feel.
+
+== villain.ogg — «La Oficina del Equipo Esquizo (Villanos)»
+BPM pedido: 96 · Duración pedida: 1:30 · Modelo: Lyria 3.5 · id del clip: 5a63a390-2405-4c82-8317-2937cf515f56, 67f18a15-c744-4586-b997-03e1f9498cee
+Prompt exacto (la web le añade «, 96 bpm»): Sinister comedic villain theme, fully instrumental, no vocals, seamless loopable. Pompous bureaucratic march with low brass (tuba, bass trombone), staccato bassoons, nervous harpsichord arpeggios, ticking clock percussion, typewriter-like woodblock and snare rolls. Obsessive, perfectionist, menacing but slightly absurd and pompous, minor key, steady marching tempo from start to end with no big intro or fade-out, retro RPG evil-organisation feel.
+Nota: Se generaron 2 variantes con el mismo prompt; se usa la 2.ª (más estable para bucle).
+
+== champion.ogg — «La Gran Final (Campeón)»
+BPM pedido: 148 · Duración pedida: 2:00 · Modelo: Lyria 3.5 · id del clip: 23b291cd-b8e4-43c5-afe3-894cbcfb1e44
+Prompt exacto (la web le añade «, 148 bpm»): Epic final battle music against the champion, fully instrumental, no vocals, no choir. Full symphony orchestra: soaring heroic horn and trumpet melody, furious string runs, thunderous timpani and taiko, crashing cymbals, dramatic Spanish guitar and castanet passages, pasodoble-flavoured brass section. Bold, dramatic, grand, the ultimate showdown, minor key rising to triumphant major moments, constant high intensity, retro RPG final boss feel.
+
+== victory.ogg — «¡Victoria! (Fanfarria)»
+BPM pedido: 120 · Duración pedida: 0:15 · Modelo: Lyria 3.5 · id del clip: e58c2774-ca85-4a73-be6f-5edfbabef8b4
+Prompt exacto (la web le añade «, 120 bpm»): Short victory fanfare, fully instrumental, no vocals. Bright triumphant brass fanfare with snare roll, timpani hits, glockenspiel and a quick Spanish guitar strum, castanet flourish, joyful major key, ends on a big held final chord. Very short jingle, retro RPG victory jingle feel.
+Nota: El generador devolvió 61 s pese a pedir 0:15; se recorta la frase final de fanfarria (desde 51,8 s), one-shot sin bucle.
+
+== sad.ogg — «Atardecer en el Retiro (Triste)»
+BPM pedido: 68 · Duración pedida: 1:30 · Modelo: Lyria 3.5 · id del clip: b6339355-e595-45c7-843b-38f77149b8fa
+Prompt exacto (la web le añade «, 68 bpm»): Melancholic slow theme, fully instrumental, no vocals, seamless loopable. Gentle solo piano melody with soft sustained strings, a lonely cello countermelody and faint nylon guitar arpeggios. Sad, nostalgic, tender, quiet loss and reflection at dusk, minor key, slow and calm throughout with no big intro or fade-out.

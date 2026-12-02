@@ -1,0 +1,27 @@
+MADRID LEYENDAS · Las Baldosas del Kilómetro Cero (edición abierta) — Créditos y licencias
+==========================================================================================
+
+Código: MIT (LICENSE). Imágenes, música y texto originales: CC BY 4.0 (LICENSE-ASSETS.md).
+Todos los personajes y tramas son FICTICIOS. Los hitos de Madrid (Cuatro Torres, Palacio de Cristal,
+Palacio Real, Kilómetro Cero, faro de Moncloa, andén de Metro...) son modelos low-poly originales e
+interpretativos de lugares públicos, sin marcas ni logotipos comerciales.
+
+Bibliotecas de terceros (incluidas localmente, sin CDN en tiempo de ejecución)
+-----------------------------------------------------------------------------
+- Phaser 3.90 — https://phaser.io — Licencia MIT. Copyright (c) Phaser Studio Inc. — site/phaser.min.js
+- three.js r170 — https://threejs.org — Licencia MIT. Copyright © 2010-2024 three.js authors — site/vendor/three/
+  (build/three.module.min.js y los addons usados: EffectComposer, RenderPass, ShaderPass, UnrealBloomPass,
+  GTAOPass, OutputPass, FXAA, SimplexNoise, BufferGeometryUtils)
+
+Tipografía
+----------
+- Pixelify Sans (Google Fonts) — SIL Open Font License 1.1
+
+Arte y recursos 3D
+------------------
+- Sprites de personajes y bichos (art/hum_*, art/mon_*) y fondos de combate (art/bd_*): generados con
+  IA a partir de descripciones originales (tools/arte/), limpiados con tools/ai2sheet.py; los personajes
+  de esta edición son variantes recoloreadas (tools/arte/recolor_sheet.py).
+- Texturas PBR: Poly Haven (CC0). Muebles, mobiliario urbano y vegetación 3D: Kenney (CC0).
+  Partículas: Kenney Particle Pack (CC0). Detalle en assets/CREDITS.md.
+- Música: generada con IA (instrumental), ver music/CREDITOS-musica.txt.

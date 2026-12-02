@@ -1,0 +1,24 @@
+// node tests/intro-check.mjs — la intro del arranque sale, avanza, se salta con una tecla y deja el menú del título.
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const SITE = new URL('../site/', import.meta.url).pathname;
+const TYPES = { js:'text/javascript', mjs:'text/javascript', html:'text/html', json:'application/json', mp4:'video/mp4', jpg:'image/jpeg', png:'image/png', ogg:'audio/ogg' };
+const srv = http.createServer((q, r) => { const f = path.join(SITE, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html'));
+  fs.readFile(f, (e, d) => { if (e){ r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type':TYPES[f.split('.').pop()] || 'application/octet-stream' }); r.end(d); }); }).listen(0);
+const browser = await chromium.launch({ executablePath:process.env.CHROME_PATH, args:['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
+const page = await browser.newPage({ viewport:{ width:960, height:720 } });
+await page.addInitScript(() => { Object.defineProperty(navigator, 'webdriver', { get:() => false }); try { localStorage.setItem('ml.music', '0'); } catch {} });
+const errors = []; page.on('pageerror', e => errors.push(e.message));
+await page.goto(`http://127.0.0.1:${srv.address().port}/`, { timeout:180000 });
+await page.waitForSelector('#intro video', { timeout:60000 });
+await page.waitForFunction(() => document.querySelector('#intro video').currentTime > 1.5, null, { timeout:60000 });
+const tIntro = await page.evaluate(() => document.querySelector('#intro video').currentTime);
+await page.screenshot({ path:process.argv[2] || '/tmp/intro-check.png' });
+await page.keyboard.press('z');
+await page.waitForFunction(() => !document.querySelector('#intro'), null, { timeout:5000 });
+await page.waitForSelector('#menu', { timeout:180000 });
+const ok = tIntro > 1.5 && !errors.length;
+console.log(JSON.stringify({ introPlayedTo:tIntro, skipped:true, titleMenu:true, errors }));
+await browser.close(); srv.close(); process.exit(ok ? 0 : 1);

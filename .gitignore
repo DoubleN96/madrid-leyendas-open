@@ -1,0 +1,13 @@
+node_modules
+*.apk
+*.keystore
+*.jks
+.env
+.env.*
+audio-src/
+_gen/
+shots*/
+__pycache__/
+promo/
+_gen/
+promo/

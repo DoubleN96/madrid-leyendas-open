@@ -1,0 +1,155 @@
+import json, sys
+p = sys.argv[1]; d = json.load(open(p))
+# (id, cast, NAME, role, [lines], [after]) — role ∈ hint_dungeon, hint_next, lore, shop, farmacia, joke, melancholy, changer
+T = {
+"casa": [
+ ("vecina_rellano","vecina","VECINA DEL RELLANO","joke",["¿Otra vez cocinando a las cuatro de la mañana? El extractor y yo ya somos íntimos."],["Desde que bajaste al trastero hasta el ascensor sube más contento."]),
+ ("vecino_trastero","vecino","VECINO DEL SEGUNDO","hint_dungeon",["En el trastero se oye roncar a un colchón. Y yo no tengo colchón ahí abajo."],["El colchón se ha ido. Me ha dejado una nota: «Gracias por todo»."]),
+ ("buzon","*","BUZÓN","lore",["*un folleto* «¿Sabía que bajo la Puerta del Sol hay seis baldosas que nadie ha visto?»"],[]),
+],
+"tetuan": [
+ ("pescadera","vecina","PESCADERA","hint_dungeon",["Desde el decreto el pescado no se vende… y por la rejilla de la calle se oyen ratas cantar."],["¡Vuelve el género! Y las ratas se han callado, gracias a Dios."]),
+ ("frutero","vecino","FRUTERO","hint_dungeon",["La compuerta de las Cloacas está junto al Canal. La abre un interruptor oxidado, majo."],["Te guardo las mejores mandarinas. Por las ratas, ya me entiendes."]),
+ ("abuela_mercado","abuela","ABUELA DEL TERCERO","melancholy",["En el 78 este mercado olía a vida. Ahora huele a decreto.","Mi marido vendía aquí. Gritaba los precios como quien canta."],["Hoy he oído gritar precios otra vez. Se me ha puesto la piel de gallina."]),
+ ("chaval_bici","chaval","CHAVAL","hint_next",["Mi primo dice que en Olavide han cerrado las terrazas. ¡Las terrazas! Eso es peor que el cole."],["Dicen que en Chamberí hay una estación que no sale en los mapas. Mola."]),
+ ("leyenda_tetuan","abuelo","ABUELO DEL BANCO","lore",["Mi padre decía que las baldosas de Sol se pisan sin querer. Por eso Madrid improvisa."],[]),
+ ("quiosco_tetuan","quiosquero","QUIOSQUERO","shop",["Cromos, bocatas y el periódico de ayer, que sale más barato y dice lo mismo."],[]),
+ ("farma_tetuan","farmaceutica","FARMACÉUTICA DE GUARDIA","farmacia",["Os curo y lo apunto todo en el libro. Vuelve con salud, que la salud no se alquila."],[]),
+ ("runner_tetuan","runner","RUNNER","joke",["El decreto dice que solo se corre de 7 a 7:45. Llevo 40 minutos calentando para 5 de carrera."],["¡Ya puedo correr a deshoras! He salido a las tres de la tarde en agosto. Error."]),
+ ("recluta_tetuan","decreto","RECLUTA DECRETO","changer",["DECRETO Nº 1: queda prohibido improvisar en la vía pública. Circule."],["*arranca su propio cartel* No me mire. Esto no ha pasado."]),
+],
+"chamberi": [
+ ("camarero_olavide","camarero","CAMARERO","hint_dungeon",["Terraza cerrada. Dicen que el lío viene de la estación vieja, la que tiene niebla."],["¡Mesa para cinco! …¿Seis? ¿Quién es el del vape que se come las bravas?"]),
+ ("revisor_olavide","revisor","REVISOR JUBILADO","hint_dungeon",["Trabajé en la estación de Chamberí. Los trenes de ahí no paran nunca. Hay que entrar por la boca tapiada."],["Esta mañana ha parado un tren. Llevaba desde el 66 sin parar."]),
+ ("nina_piscina","chaval","NIÑA DE LA PISCINA","melancholy",["Hoy íbamos a la piscina todos. Lo había organizado el que siempre lo organiza todo."],["¡Piscina mañana! Y lo organiza el del flotador. Dice que es la última vez."]),
+ ("opositor","opositor","OPOSITOR","joke",["Llevo media vida opositando. El decreto dice que el temario se estudia en orden. Voy por el tema 1."],["He saltado al tema 37. Me he sentido vivo."]),
+ ("trader_olavide","trader","TRADER","hint_next",["Por la noche, en Lavapiés, no suena ni un acorde. Malo para el mercado: sin música no hay consumo."],[]),
+ ("leyenda_chamberi","oficinista","ARCHIVERA","lore",["En el archivo pone que las baldosas son seis: barrio, andén, noche, pueblo, mar e isla."],[]),
+ ("quiosco_chamberi","quiosquero","QUIOSQUERA","shop",["Tengo cromos dorados. Caros, sí. Pero Chamberí es Chamberí."],[]),
+ ("farma_chamberi","farmaceutica","FARMACÉUTICA DE GUARDIA","farmacia",["Os apunto en el libro. Vuelve con salud, que la salud no se alquila."],[]),
+],
+"lavapies": [
+ ("musico_lav","musico","MÚSICO CALLEJERO","hint_dungeon",["Me quitaron la trompeta en la Nave de Saúl. Sin trompeta la Sala del Sótano no se abre."],["*toca fatal* ¡Pero toca!"]),
+ ("dependienta_lav","dependienta","DEPENDIENTA DEL BAZAR","hint_dungeon",["Vi a un recluta con una guitarra roja hacia Malasaña. Cantaba fatal, la verdad."],["La guitarra ha vuelto con su dueño. El de la caña lloraba de alegría."]),
+ ("vecino_balcon","vecino","VECINO DEL BALCÓN","melancholy",["Antes no podía dormir por la música. Ahora no puedo dormir por el silencio."],["Esta noche no he dormido nada. Qué maravilla."]),
+ ("hipster_lav","hipster","HIPSTER","joke",["Escucho silencio desde antes de que estuviera de moda."],["Ahora la música es mainstream. Me paso al silencio otra vez."]),
+ ("camionero_lav","camionero","COLEGA DE SAÚL","hint_next",["Si salís de Madrid, coged una furgo. En las provincias no llega el metro, que lo sepáis."],[]),
+ ("leyenda_lav","poeta","POETA","lore",["Cada baldosa guarda una chispa. Si se apagan todas, Madrid es solo un calendario."],[]),
+ ("quiosco_lav","quiosquero","QUIOSCO DE LAVAPIÉS","shop",["Pilas para el altavoz, cromos y bocatas. Lo básico para una revolución."],[]),
+ ("farma_lav","farmaceutica","FARMACÉUTICA DE GUARDIA","farmacia",["Os apunto en el libro. Vuelve con salud, que la salud no se alquila."],[]),
+],
+"penafria": [
+ ("peña_cocinera","vecina","LA DE LA CALDERETA","joke",["Caldereta para doce. Vais quince. Echaré agua, majo, que esto se estira como un chicle."],["Ha sobrado caldereta. Eso aquí es noticia."]),
+ ("peña_obra","vecino","EL DE LA OBRA","hint_dungeon",["Cada noche la obra se deshace. Yo he oído pasos en el sótano de la escuela. Pasos con casco."],["La pared ha aguantado la noche entera. Hasta le hemos puesto nombre."]),
+ ("peña_almacen","vecino","EL DE LA FURGO","hint_dungeon",["Sin material no hay obra. El almacén está en la carretera, pero hay que pasar la lista primero."],[]),
+ ("abuelo_escuela","abuelo","ABUELO DE LA PLAZA","melancholy",["En esa escuela aprendí a leer. Ahora la pizarra pone deberes sola, por las noches."],["La pizarra hoy ponía «muy bien». Con letra de maestra antigua."]),
+ ("vecino_nuevo","vecino","EL VECINO NUEVO","joke",["Acabo de llegar al pueblo. ¿Aquí siempre hay tanta lista numerada? Yo soy el 13, ¿no?"],["Ya soy de la peña. Me han dado camiseta. Talla M. Uso XL."]),
+ ("leyenda_penafria","abuela","ABUELA DEL HORNO","lore",["La baldosa del pueblo la llevaron a Madrid los que se fueron a trabajar. Para no olvidar de dónde venían."],[]),
+ ("charanga","musico","LA CHARANGA","hint_next",["Cuando acabe la fiesta, volved a Madrid: dicen que en Sol están vallando hasta las palomas."],[]),
+ ("tienda_penafria","quiosquero","ULTRAMARINOS","shop",["Pijamas de invierno, orujo y chorizo. Todo lo que pide el pueblo."],[]),
+ ("farma_penafria","farmaceutica","BOTICARIA","farmacia",["Aquí curo con paciencia y con caldo. Vuelve con salud, que la salud no se alquila."],[]),
+],
+"sol": [
+ ("mimo_sol","artista","MIMO DE SOL","joke",["*hace como que está en una caja* …*la caja es un decreto*"],["*sale de la caja y te da un abrazo invisible*"]),
+ ("turista_sol","turista","TURISTA","hint_dungeon",["Fui al Palacio y me pidieron un acta notarial para entrar al baño."],[]),
+ ("guia_sol","guia","GUÍA DE ORIENTE","hint_dungeon",["El Palacio está todo en simetría. Si mueves una maceta fuera de sitio, se cierran las puertas."],[]),
+ ("señora_cola","vecina","SEÑORA DE LA COLA","melancholy",["Llevo en esta cola desde el martes. Ya no recuerdo para qué era. Pero no me voy."],["La cola se ha disuelto. Me he quedado mirando al cielo. Está gris, hijo. Gris factura."]),
+ ("leyenda_sol","ujier","UJIER","lore",["Bajo la placa del Kilómetro Cero hay algo que cuenta días. Yo lo oigo cuando cierro."],[]),
+ ("recluta_elite","decreto","RECLUTA DE ÉLITE","changer",["Acceso al Palacio solo con acta. Sin acta, sin Palacio. Sin Palacio, sin opinión."],["…El Comandante nos ha mentido a todos. Yo me voy a mi pueblo."]),
+ ("taxista_sol","camionero","TAXISTA","hint_next",["Si un día hay que salir pitando de Madrid, pa Salamanca. Allí sacan el carnet hasta las piedras."],[]),
+ ("quiosco_sol","quiosquero","QUIOSCO DE SOL","shop",["Desde que cambió el cielo todo está un 25 % más caro. No soy yo, es el Día Uno."],[]),
+ ("farma_sol","farmaceutica","FARMACÉUTICA DE GUARDIA","farmacia",["Os apunto en el libro. Vuelve con salud, que la salud no se alquila."],[]),
+],
+"salamanca": [
+ ("estudiante_sal","estudiante","ESTUDIANTE","hint_dungeon",["El examen de la autoescuela tiene preguntas que bajan a las catacumbas. Literal."],[]),
+ ("erasmus_sal","estudiante","ERASMUS","joke",["Vine a aprender español y he aprendido «charro», «tapear» y «no hay huevos»."],[]),
+ ("pija_sal","pija","SEÑORA DE LA PLAZA MAYOR","melancholy",["Desde que es siempre Día 1 nadie pasea. Solo se paga. Esta plaza era para dar vueltas."],["He dado tres vueltas a la plaza. Por gusto. Qué raro y qué bonito."]),
+ ("camarero_sal","camarero","CAMARERO","hint_dungeon",["En la gasolinera de la carretera no te venden ni aire. La familia del bazar lo acapara todo."],[]),
+ ("leyenda_sal","opositor","BIBLIOTECARIO","lore",["En un códice pone que el sello del Kilómetro Cero se renueva el día uno de cada mes. Con un pago."],[]),
+ ("conductor_sal","camionero","CONDUCTOR","hint_next",["Con carnet llegas a la costa en nada. La costa de Levante, que allí también tienen lío con unos barcos."],[]),
+ ("quiosco_sal","quiosquero","LIBRERÍA-QUIOSCO","shop",["Tests de autoescuela resueltos. Los resolvió mi primo. Suspendió."],[]),
+ ("farma_sal","farmaceutica","FARMACÉUTICA DE GUARDIA","farmacia",["Os apunto en el libro. Vuelve con salud, que la salud no se alquila."],[]),
+],
+"torrevieja": [
+ ("pescador_tv","vecino","PESCADOR","hint_dungeon",["Nano, el Almirante tiene la flota en la Laguna Rosa. La sal cruje: si pisas mal, al agua."],["Xe, ¡los barcos han vuelto! Esta noche hay fiesta en el puerto."]),
+ ("crupier_tv","crupier","CRUPIER","hint_dungeon",["Rodolfo sabe la ruta a la Laguna. Pero no la suelta sin ganar una mano."],[]),
+ ("señora_paseo","abuela","SEÑORA DEL PASEO","melancholy",["Cuántos chavales han corrido por este paseo con un helado más grande que ellos."],["Qué buena pandilla traéis. Qué bien se os ve."]),
+ ("bañista_tv","turista","BAÑISTA","joke",["Treinta y ocho grados y el decreto dice que el baño se reserva con cita previa."],["¡Me he bañado sin cita! Me siento como un pirata."]),
+ ("leyenda_tv","vecino","MARINERO VIEJO","lore",["Juré ver una baldosa brillar bajo la Laguna Rosa. Desde entonces no bebo. Bueno, menos."],[]),
+ ("piloto_tv","oficinista","AZAFATA DE TIERRA","hint_next",["Desde el puerto sale un barco al aeropuerto. Y de ahí, vuelos low-cost a la otra punta del mundo."],[]),
+ ("quiosco_tv","quiosquero","CHIRINGUITO","shop",["Horchata, cromos y crema solar. La crema, de verdad, que aquí el sol no perdona."],[]),
+ ("farma_tv","farmaceutica","FARMACÉUTICA DE GUARDIA","farmacia",["Os apunto en el libro. Vuelve con salud, que la salud no se alquila."],[]),
+],
+"bali": [
+ ("albañil_bali","vecino","ALBAÑIL","hint_dungeon",["Every afternoon, lluvia. The plans fly away. Los planos se los llevan al arrecife, boss."],["Today no rain! Hoy pintamos. Mañana… también lluvia, seguro."]),
+ ("moto_bali","repartidor","CHICO DE LAS MOTOS","hint_dungeon",["Moto, cheap cheap. Sal antes de que salga el sol y para cada 40 minutos, que la isla es grande."],[]),
+ ("buceadora","turista","BUCEADORA","hint_dungeon",["En el arrecife hay tortugas y caballitos de mar. Y burbujas: cógelas o te quedas sin aire."],[]),
+ ("expat_bali","hipster","EXPAT DE MADRID","melancholy",["Llevo tres años aquí. A veces sueño con un bocata de calamares y me despierto llorando."],["Me habéis traído un bocata. Frío. Es el mejor de mi vida."]),
+ ("vecina_villa","vecina","VECINA DE LA VILLA","joke",["Esa villa lleva «casi terminada» desde que llegué. Ya es patrimonio de la isla."],["¡Han puesto la puerta! …Al revés, pero puerta."]),
+ ("leyenda_bali","abuela","ANCIANA DEL ARROZAL","lore",["La isla también tiene suelo sagrado. Un turista se llevó una piedra. «Para devolverla», dijo."],[]),
+ ("monos_bali","chaval","NIÑO DEL ACANTILADO","hint_next",["Los monos del templo lo roban todo: gafas, móviles, planos. Hasta una baldosa, dicen."],[]),
+ ("quiosco_bali","quiosquero","WARUNG","shop",["Nasi goreng, cromos and sunscreen. Precio de amigo. Amigo de verdad, no de los de «te invito» y luego no."],[]),
+ ("farma_bali","farmaceutica","APOTEK","farmacia",["Os apunto en el libro. Vuelve con salud… la salud no se alquila, ni aquí."],[]),
+],
+}
+for zone, rows in T.items():
+    for (i, cast, name, role, lines, after) in rows:
+        n = {"cast":cast,"name":name,"zone":zone,"role":role,"lines":lines}
+        if after: n["after"] = after; n["afterIf"] = {"flag": "chapterBossBeaten:"+zone}
+        if role=="farmacia": n["heal"]=True; n["save"]=True; n["ritual"]="xpToNext"
+        if role=="shop": n["shop"]=["cromo","bocata","tortilla"]
+        assert i not in d["npcs"], i
+        d["npcs"][i] = n
+# Charla del grupo: zona -> héroe -> [antes del jefe, después]
+C = {
+"casa": {"nico":["Tres noches sin dormir por el calor. Hoy tampoco, por lo que veo.","Pues ya está. Nunca más bajo a un trastero. …¿Bajamos al de enfrente?"],
+         "beni":["¿Bajamos? Bueno… vale… dale.","¿Has visto? Le he dicho que no al colchón. Bueno, se lo has dicho tú."]},
+"tetuan": {"nico":["Un mercado sin improvisar es un supermercado. Hay que arreglar esto.","Mira qué ruido. Esto sí es Tetuán."],
+           "beni":["La abuela del tercero me ha dado un caramelo. No sabía decirle que no.","Me han invitado a tres cañas. He dicho que sí a las tres."],
+           "leandro":[None,"Socio, invertir en ti ha sido lo mejor del trimestre. Y aún llego a la verbena."]},
+"chamberi": {"nico":["Olavide sin terrazas es como yo sin lista: no funciona.","¿Quedamos a las siete en Olavide? Ya, ya. Lo organizo yo."],
+             "beni":["El de la estación dice que hay niebla. Yo con niebla no veo ni el móvil.","Julián se ha comido mi bocata. No he sabido decirle que no."],
+             "leandro":["Una estación que no aparece en el mapa. Activo infravalorado, socio.","Un mapa del metro gratis es la mejor inversión del año. Coste: cero. Retorno: Madrid."],
+             "soraya":[None,"Ay, mi amor, el algoritmo ya compra Calma otra vez. ¡Estamos en verde!"]},
+"lavapies": {"nico":["Madrid sin música es una sala de espera.","Esto. Esto es lo que había que salvar."],
+             "beni":["Si recupero la guitarra os toco algo. Si no, también, pero peor.","Me he apuntado a cinco grupos de música esta noche. Ups."],
+             "leandro":["El silencio no cotiza, socio.","Con este ritmo, el pasodoble de la verbena me sale solo."],
+             "soraya":["Dame un momentito que calculo la probabilidad de… vale, ya: alta. Vamos.","¡A bailar! Yo de sevillanas, tú de lo que puedas."],
+             "vera":[None,"Mi vida, Madrid vuelve a sonar. Ahora a ver quién baila con quién, que eso es lo mío."]},
+"penafria": {"nico":["Un pueblo de los de verdad. Aquí una fiesta sin lista es un caos, y con lista también.","Nunca más organizo nada. …Cena: 1. Leandro. 2. Soraya…"],
+            "beni":["Me han dado tres pijamas de invierno. ¿Me los pongo todos? Bueno, vale.","He dormido con los tres pijamas. Ni un poquito de frío."],
+            "leandro":["Peña con sede propia: esto es ladrillo con alma, socio.","Aquí montaría yo la verbena. Apúntalo."],
+             "soraya":["El presupuesto tiene drawdown infinito. Necesita un rebalanceo urgente.","Me encanta este pueblo. ¿Hay casino? ¿No? Mejor."],
+             "vera":["Charanga y caldereta. Aquí la gente se empareja sola, mi vida.","Ya he emparejado a dos de la peña. De nada."]},
+"sol": {"nico":["Octavio… ¿de verdad eres tú?","Lo hacía por miedo. Eso también lo entiendo."],
+        "beni":["Ariel está ahí dentro. Me va a revisar la vida.","Ariel me ha abrazado. Tres veces. Lo ha revisado."],
+        "leandro":["Sol vallado es mal negocio para todos.","El cielo está gris factura. Esto no lo cubre ningún fondo."],
+        "soraya":["Simetría por todas partes. Mi algoritmo está cómodo y eso me asusta.","Dame un momentito… no. No tengo nada que decir. Qué raro."],
+        "vera":["Aquí no suena nada. Ni el eco.","Mi vida, hay que seguir. Llorar bailando también vale."]},
+"salamanca": {"nico":["Sin carnet. Tantos años improvisando y me para un test.","Carnet. Ahora sí que no me para nadie."],
+              "beni":["Es el examinador. Os aviso: las preguntas son peores que él.","El examinador dice que estoy más delgado. Mentira, pero le he dicho que sí."],
+              "octavio":["El test está mal ordenado. Lo reordeno y aprobamos, ¿estamos?","Me quedo. Esta autoescuela necesita orden. Del bueno."],
+              "leandro":["El Bazar cobra hasta el aire. Modelo de negocio agresivo, socio.","Gasolina a precio de amigo. Que es el mismo. Eso es economía de guerrilla."],
+              "soraya":["¿Coca-Cola a uno cincuenta? El margen es ofensivo.","El Panda Dorado tiene un algoritmo de velocidad precioso."],
+              "vera":["Ciudad de estudiantes: aquí se liga en la biblioteca, mi vida.","Ya tengo a la bibliotecaria con el conductor. Lo sé, soy buena."]},
+"torrevieja": {"nico":["Mirad qué mar.","Una lista menos. Hoy no apunto nada. Hoy miro el mar."],
+               "beni":["Tanis me ha abrazado y creo que me ha recolocado una vértebra.","He dicho que sí al barco, a la paella y al karaoke. Me falta dormir."],
+               "leandro":["Aquí monté un chiringuito de horchata cripto. No preguntes.","Un barco propio. El ROI emocional es altísimo."],
+               "soraya":["¡Un casino! No, no, no. Bueno, una manita. Para la misión.","Hemos ganado a Rodolfo. El algoritmo y yo vamos a llorar un ratito."],
+               "vera":["Puerto, verano y barco. Aquí se empareja hasta el Almirante.","Esta noche hay fiesta en el puerto y yo pincho."],
+               "fermin":[None,"Chavales, estiramientos antes de subir al barco. El que no estire, a nado."]},
+"bali": {"nico":["Al otro lado del mundo y Don Anselmo seguro que llama el día 1.","Una semana de finde. Todas las semanas. Me lo quedo como lema."],
+         "beni":["Quiero aprender a bucear. Bueno, ya me he apuntado.","He visto una tortuga. Me ha mirado como diciendo «no sabes decir que no»."],
+         "leandro":["Villas sin terminar: riesgo de obra, socio. Pero qué vistas.","Moreno y relajado. La verbena va a ser legendaria."],
+         "soraya":["Dame un momentito que miro la previsión… lluvia. Siempre lluvia.","Ha parado de llover. El algoritmo dice que es un milagro estadístico."],
+         "vera":["Música en cada esquina. Aquí ya me quedo yo, mi vida.","Fiesta de inauguración de la villa: yo pincho."],
+         "fermin":["Chavales, parada cada 40 minutos. Sin excusas.","He hecho una lista de quién estira mañana antes de la moto. Faltan tres cuádriceps."],
+         "teo":[None,"La villa está terminada. Casi. El finde que viene, del todo. Palabra."]},
+}
+d["partyChat"] = {z:{h:{"before":v[0],"after":v[1]} for h,v in hs.items()} for z,hs in C.items()}
+d["rituals"] = {"farmacia":{"save":True,"heal":True,"sayXpToNext":True,"bye":"Vuelve con salud, que la salud no se alquila."},
+                "chapterEnd":{"cast":"cuco","pattern":"Y así acaba otro capítulo… con sentimiento."},
+                "dia1":{"cast":"casero","everyChapter":True}}
+d["writingRules"] = {"maxLineChars":110,"maxLinesPerNpc":3,"hintRuleOfThree":True,"source":"design/investigacion-jrpg.md"}
+json.dump(d, open(p,"w"), ensure_ascii=False, indent=1); open(p,"a").write("\n")
+print("npcs", len(d["npcs"]))
