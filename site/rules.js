@@ -262,7 +262,7 @@ function inflict(B, f, st, ev){
   f.st[st] = st === 'sleep' ? 2 + ((RNG() * 2) | 0) : st === 'conf' ? 2 + ((RNG() * 3) | 0) : st === 'mute' ? 3 : 1;
   ev.push({ t:'status', who:f, st }, { t:'msg', text:`¡${f.name} está ${STATUS_NAME[st]}!` }); return true;
 }
-// RUPTURA (bucle r2, lección de los HD-2D por turnos): cada enemigo tiene una guardia; cada golpe la baja 1 (2 si le duele
+// RUPTURA (bucle r2, lección de los 2.5D por turnos): cada enemigo tiene una guardia; cada golpe la baja 1 (2 si le duele
 // el elemento). A 0 queda aturdido: pierde su próxima acción y recibe +50 % hasta que se recompone al final de la ronda siguiente.
 const GUARD_BOSS = 8, guardOf = f => f.boss ? GUARD_BOSS : 2 + Math.min(3, (f.lvl / 12) | 0);
 // dificultad elegible (bucle r7, lección FF Resonance): solo cambia el daño que recibe el grupo; la simulación usa Normal

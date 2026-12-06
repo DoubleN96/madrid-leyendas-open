@@ -386,7 +386,7 @@ class Battle extends Phaser.Scene {
     const sky = { street:[0x8ec8f0,0xf0d8b0], park:[0x9ad8f0,0xc8e8b0], interior:[0xe8d8b8,0xb08a60], gym:[0x2a2f4c,0x5a5f8c], station:[0x3a3a48,0x8a847a], palace:[0xa8c8f0,0xe8dcc4], liga:[0x1a1f36,0x6a4a9a] }[th] || [0x8ec8f0,0xf0d8b0];
     this.cameras.main.centerOn(192, VW / VH > 1.5 ? 168 : 144);   // el escenario (384×288) queda en el centro de cualquier forma de pantalla
     if (!window.HD2D?.enabled){ g.fillGradientStyle(sky[0], sky[0], sky[1], sky[1], 1); g.fillRect(-640, -480, 1664, 670); g.fillStyle(sky[1], 1); g.fillRect(-640, 190, 1664, 600); }
-    if (!window.HD2D?.enabled){   // en HD-2D el escenario 3D ya pone el suelo y las sombras
+    if (!window.HD2D?.enabled){   // en 2.5D el escenario 3D ya pone el suelo y las sombras
       g.fillStyle(0x000000, .18); g.fillRect(0, 190, VW, 4);
       g.fillStyle(0xffffff, .12); for (let i=-14;i<22;i++) g.fillRect(i*48, 200, 30, 2);
       g.fillStyle(0x000000, .25); g.fillEllipse(110, 186, 120, 22); g.fillEllipse(278, 186, 120, 22);

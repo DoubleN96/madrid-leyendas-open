@@ -117,7 +117,7 @@ function placeEnemies(B, foes){
     if (!s.hum) s.idleT = B.time.addEvent({ delay:420 + i * 37, loop:true, callback:() => { if (s.active && s.mon.hp > 0) s.setFrame(16 + ((s.frame.name + 1 - 16) % 2)); } });
     return s; });
 }
-// el héroe asoma en primer plano (de espaldas, como en el remake HD-2D) y se lanza al golpe
+// el héroe asoma en primer plano (de espaldas, como en el remake 2.5D) y se lanza al golpe
 async function cameo(Bs, B, h){
   const foes = (Bs.enemies || []).filter(s => s.mon.hp > 0); if (!foes.length || !Bs.textures) return;
   const k = B.heroes.indexOf(h), tx = foes.reduce((a, s) => a + s.x, 0) / foes.length, x0 = 70 + k * 80, k2 = speed();

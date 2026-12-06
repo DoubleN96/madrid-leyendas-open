@@ -1,5 +1,5 @@
 // =====================================================================
-//  MADRID LEYENDAS · capa de render HD-2D (three.js r170, ES module)
+//  MADRID LEYENDAS · capa de render 2.5D (three.js r170, ES module)
 //  Solo dibuja: la lógica sigue en Phaser (game.js). Si WebGL2/three
 //  fallan, window.HD2D queda sin definir y el motor usa su 2D clásico.
 //  Todo el arte 3D (texturas, edificios, hitos) se genera en código.
@@ -19,9 +19,9 @@ const TILE = 24, PITCH = 38 * Math.PI / 180, DIST = 25, FOV = 24;
 const SPR = 0.8, SPR_Y = SPR * 1.12;           // sprites: 48px = 2 tiles en 2D → algo menores en 3D, compensando la inclinación
 const FH = 1.15;                               // altura de una planta de fachada
 const PRESETS = {
-  alto:  { label:'HD-2D Alto',  pr:2,   shadow:2048, soft:1, ao:1, dof:1.25, bloom:1.15, msaa:4, fxaa:0, lights:8, grass:20, ppt:32, parts:1 },
-  medio: { label:'HD-2D Medio', pr:1.5, shadow:1024, soft:0, ao:0, dof:.9, bloom:.9, msaa:0, fxaa:1, lights:6, grass:11, ppt:24, parts:.6 },
-  bajo:  { label:'HD-2D Bajo',  pr:1,   shadow:0,    soft:0, ao:0, dof:0,   bloom:0,  msaa:0, fxaa:0, lights:2, grass:5,  ppt:24, parts:.35 },
+  alto:  { label:'2.5D Alto',  pr:2,   shadow:2048, soft:1, ao:1, dof:1.25, bloom:1.15, msaa:4, fxaa:0, lights:8, grass:20, ppt:32, parts:1 },
+  medio: { label:'2.5D Medio', pr:1.5, shadow:1024, soft:0, ao:0, dof:.9, bloom:.9, msaa:0, fxaa:1, lights:6, grass:11, ppt:24, parts:.6 },
+  bajo:  { label:'2.5D Bajo',  pr:1,   shadow:0,    soft:0, ao:0, dof:0,   bloom:0,  msaa:0, fxaa:0, lights:2, grass:5,  ppt:24, parts:.35 },
 };
 const KEYS = ['alto', 'medio', 'bajo', 'clasico'];
 
@@ -1508,7 +1508,7 @@ function syncSprites(){
   for (const [spr, s] of sprites) if (!live.has(spr)) dropSprite(spr, s);
   syncFollower();
 }
-// el grupo camina en fila detrás del jugador siguiendo su rastro (solo en HD-2D)
+// el grupo camina en fila detrás del jugador siguiendo su rastro (solo en 2.5D)
 let follow = []; const trail = [];
 function setUV(m, img, col, row, flip){ const z = img.sz || 32, iw = img.width, ih = img.height, uv = m.geometry.attributes.uv;
   let u0 = col * z / iw, u1 = (col + 1) * z / iw; const v1 = 1 - row * z / ih, v0 = 1 - (row + 1) * z / ih; if (flip) [u0, u1] = [u1, u0];
@@ -1948,7 +1948,7 @@ try {
     cam(){ return [...camera.position.toArray(), ...camera.quaternion.toArray()]; },   // tests: el encuadre de combate no debe derivar   // para tests/export-glb.mjs (exportar hitos a GLB para el port a Godot)
     label(){ return enabled ? PRESET().label : 'Clásico 2D'; },
     async settings(choose, say){
-      const cur = enabled ? KEYS.indexOf(presetKey) : 3, names = ['HD-2D Alto', 'HD-2D Medio', 'HD-2D Bajo', 'Clásico 2D'];
+      const cur = enabled ? KEYS.indexOf(presetKey) : 3, names = ['2.5D Alto', '2.5D Medio', '2.5D Bajo', 'Clásico 2D'];
       const i = await choose(names.map((n, k) => ({ label:n, right:k === cur ? '●' : '' })), { title:'Gráficos', start:cur });
       if (i < 0 || i === cur) return;
       applyPreset(KEYS[i]);
@@ -1974,6 +1974,6 @@ try {
     stats(){ const i = renderer.info; const r = { preset:presetKey, enabled, mode, map:curId, calls:i.render.calls, tris:i.render.triangles, geos:i.memory.geometries, texs:i.memory.textures, progs:i.programs?.length, frameMs:perf.frames ? +(perf.ms / perf.frames).toFixed(1) : 0, renderMs:perf.frames ? +(perf.render / perf.frames).toFixed(1) : 0, buildMs:cur?.ms|0 }; perf.frames = perf.ms = perf.render = 0; return r; },
   };
 } catch (e) {
-  console.warn('HD-2D desactivado, se usa el render clásico:', e);
+  console.warn('2.5D desactivado, se usa el render clásico:', e);
   try { canvasEl?.remove(); } catch {}
 }

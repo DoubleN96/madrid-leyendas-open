@@ -1,7 +1,7 @@
 'use strict';
 // =====================================================================
 //  MADRID LEYENDAS · MAPA (Menú → Mapa). Ilustración propia dibujada por código (SVG, sin assets de terceros):
-//  lámina de atlas sobre fondo de mar, con losa de diorama inclinada (guiño HD-2D). Los nodos salen de MAPS (zonas visitables),
+//  lámina de atlas sobre fondo de mar, con losa de diorama inclinada (guiño 2.5D). Los nodos salen de MAPS (zonas visitables),
 //  las conexiones de los WARPS de maps.js y el estado (descubierto / cerrado / aquí / objetivo) del guion vía guia.js.
 //  Viaje rápido a cualquier zona ya visitada y abierta (evita el laberinto AZCA→Chamberí→Castellana→Tetuán→Carretera→Valdecaldera).
 // =====================================================================

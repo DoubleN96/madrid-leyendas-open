@@ -35,7 +35,7 @@ npm test                # validación + reglas + guardado + simulador de equilib
 ## 1. Mapa del repositorio
 
 ```
-site/            el juego (HTML + JS clásico, sin bundler: Phaser 3 para 2D, three.js para la vista HD-2D)
+site/            el juego (HTML + JS clásico, sin bundler: Phaser 3 para 2D, three.js para la vista 2.5D)
   guion.js       GENERADO desde docs/guion-v2.json: no se edita a mano
   maps.js        mapas (tiles en texto + PNJ + puertas + carteles + encuentros)
   rules.js       clases de héroe, hechizos, fórmulas de combate, mecánicas de jefe

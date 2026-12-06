@@ -2,8 +2,8 @@
 
 # 🏙️ MADRID LEYENDAS · Las Baldosas del Kilómetro Cero
 
-**Un RPG por turnos HD-2D con un Madrid castizo y fantástico, hecho entero con IA, y la metodología para que hagas el tuyo.**
-**A Madrid-flavoured HD-2D turn-based RPG built entirely with AI agents, plus the method to make your own.**
+**Un RPG por turnos 2.5D con un Madrid castizo y fantástico, hecho entero con IA, y la metodología para que hagas el tuyo.**
+**A Madrid-flavoured 2.5D turn-based RPG built entirely with AI agents, plus the method to make your own.**
 
 [▶ **Jugar / Play**](https://doublen96.github.io/madrid-leyendas-open/) · [Metodología](docs/METODOLOGIA.md) · [Methodology (EN)](docs/METHODOLOGY.md) · [Cómo colaborar](CONTRIBUTING.md)
 
@@ -39,7 +39,7 @@ Se juega **en el navegador**, con teclado o táctil, sin instalar nada. La histo
 
 ### ✨ Lo que hay dentro
 
-- **Vista HD-2D** (sprites pixel-art sobre diorama 3D con three.js: luces, niebla, bloom, AO) y escena 2D con Phaser 3.
+- **Vista 2.5D** (sprites pixel-art sobre diorama 3D con three.js: luces, niebla, bloom, AO) y escena 2D con Phaser 3.
 - **Combate por turnos** con héroes de clase propia, hechizos, habilidades, estados, tabla de elementos y **jefes con mecánicas** (curan si no los tocas, anuncian sus golpes con dos turnos, cambian de clima…).
 - **Historia como datos**: un JSON (generado desde Python) con capítulos, condiciones, banderas, misiones, vehículos y escenas. Cambias el JSON, cambias el juego.
 - **Todo generado con IA y reproducible**: guion, código, sprites, fondos y música salen de prompts versionados en el repo.
@@ -78,7 +78,7 @@ Reglas: reparto ficticio, sin datos personales, sin marcas ni IP de terceros ([C
 
 ## 🇬🇧 What is it
 
-**Madrid Leyendas** is a turn-based HD-2D RPG set in a fantastical, tongue-in-cheek Madrid: a hustler from Tetuán, his
+**Madrid Leyendas** is a turn-based 2.5D RPG set in a fantastical, tongue-in-cheek Madrid: a hustler from Tetuán, his
 one-word flatmate and a crew of friends recover the **six Tiles of Kilometre Zero** before **Day One** (the eternal invoice)
 collects everything. Ten chapters, 27 zones, 17 bosses with unique mechanics, 156 characters, 24 quests, a 9-element weakness
 chart and 28 music tracks. It plays **in the browser** (keyboard or touch). Every character and plot in this edition is **fictional**.
