@@ -33,4 +33,12 @@ assert(mu.had && mu.msg && mu.gone, JSON.stringify(mu));
 // R2: de noche cada zona suma un bicho nocturno que de día no sale
 const nt = run(`(() => { const enc = { table:[['ratilla', 2, 3, 45], ['bolsin', 3, 4, 20]] }; const d = nightTable(enc).length; NIGHT_FN = () => true; const n = nightTable(enc); NIGHT_FN = () => false; return { d, n:n.length, sp:NIGHT_SP.includes(n[2][0]) }; })()`);
 assert.equal(JSON.stringify(nt), JSON.stringify({ d:2, n:3, sp:true }));
+// menú de órdenes en 2 columnas (Atacar Hechizos / Habilidades Defender / Objeto Huir / Concentrar Auto): ↓ baja en la misma columna
+const gm = (sel, ks, c = 2, n = 8) => ks.reduce((s, k) => run(`gridMove(${s}, '${k}', ${c}, ${n})`), sel);
+assert.equal(gm(0, ['down']), 2, 'Atacar + ↓ → Habilidades'); assert.equal(gm(1, ['down']), 3, 'Hechizos + ↓ → Defender');
+assert.equal(gm(0, ['right']), 1); assert.equal(gm(1, ['right']), 0, '→ no salta de fila'); assert.equal(gm(2, ['left']), 3);
+assert.equal(gm(6, ['down']), 0); assert.equal(gm(0, ['up']), 6); assert.equal(gm(1, ['up']), 7);
+assert.equal(gm(1, ['up'], 2, 7), 5, 'última fila incompleta'); assert.equal(gm(6, ['right'], 2, 7), 6);
+assert.equal(gm(2, ['down'], 3, 8), 5); assert.equal(gm(7, ['down'], 3, 8), 1);
+assert.equal(gm(2, ['down', 'down'], 1, 4), 0); assert.equal(gm(2, ['left'], 1, 4), 2);
 console.log('RULES OK');

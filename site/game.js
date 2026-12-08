@@ -15,6 +15,9 @@ function fitView(){
   wrap.style.setProperty('--band', Math.max(0, (r.width - r.height * 4 / 3) / 2) + 'px');   // franjas laterales fuera del 4:3 (mandos en horizontal)
   if (w === VW && h === VH) return false; VW = w; VH = h; return true;
 }
+// centro vertical de la cámara de combate (zoom z). En vertical, las fichas tapan el ~25 % de arriba y las órdenes el ~45 % de abajo:
+// el centro de los bichos (y ≈ 153 del escenario) se sube al 39 % del alto, en la franja libre entre ambas.
+const battleCY = (z = 1) => VH > VW * 1.15 ? 153 + .105 * VH / z : VW / VH > 1.5 ? 168 : 144;
 const SOLID = new Set('#^T~fLBSWC'.split(''));
 const DIRV = { up:[0,-1], down:[0,1], left:[-1,0], right:[1,0] };
 const VIEW = { down:0, up:1, left:2, right:2 };
@@ -137,8 +140,8 @@ function choose(items, {title, cancel=true, start=0, style, cls, onsel} = {}){
       b.disabled = !!it.disabled; b.onpointerenter = () => { sel = i; draw(); }; b.onclick = () => { sel = i; finish(i); }; m.appendChild(b); return b; });
     const draw = () => { btns.forEach((b,i) => { b.classList.toggle('sel', i === sel); if (i === sel) b.scrollIntoView({block:'nearest'}); }); onsel?.(sel); };
     const finish = v => { if (v >= 0 && (!its[v] || its[v].disabled)) return; Input.stack.splice(Input.stack.indexOf(h),1); m.remove(); sfx('sel'); res(v); };   // lista vacía (p. ej. sin objetivos): no hace nada
-    const h = k => { if (cls === 'two' && (k === 'left' || k === 'right')) k = k === 'left' ? 'up' : 'down';
-      if (k === 'up'){ sel = (sel+its.length-1)%its.length; draw(); sfx('blip'); } else if (k === 'down'){ sel = (sel+1)%its.length; draw(); sfx('blip'); }
+    const cols = () => { const cs = getComputedStyle(m); return cs.display === 'grid' ? cs.gridTemplateColumns.split(' ').length : 1; };   // columnas reales (2 en vertical, 3 en horizontal…)
+    const h = k => { if (k === 'up' || k === 'down' || k === 'left' || k === 'right'){ const n = gridMove(sel, k, cols(), its.length); if (n !== sel){ sel = n; draw(); sfx('blip'); } }
       else if (k === 'a') finish(sel); else if ((k === 'b' || k === 'start') && cancel) finish(-1); };
     Input.stack.push(h); UI.appendChild(m); draw();
   });
@@ -384,7 +387,7 @@ class Battle extends Phaser.Scene {
     const g = this.add.graphics(), th = MAPS[G.map]?.theme || 'street';
     window.HD2D?.battleStart(this, G.map);
     const sky = { street:[0x8ec8f0,0xf0d8b0], park:[0x9ad8f0,0xc8e8b0], interior:[0xe8d8b8,0xb08a60], gym:[0x2a2f4c,0x5a5f8c], station:[0x3a3a48,0x8a847a], palace:[0xa8c8f0,0xe8dcc4], liga:[0x1a1f36,0x6a4a9a] }[th] || [0x8ec8f0,0xf0d8b0];
-    this.cameras.main.centerOn(192, VW / VH > 1.5 ? 168 : 144);   // el escenario (384×288) queda en el centro de cualquier forma de pantalla
+    this.cameras.main.centerOn(192, battleCY());   // el escenario (384×288) queda en el centro de cualquier forma de pantalla
     if (!window.HD2D?.enabled){ g.fillGradientStyle(sky[0], sky[0], sky[1], sky[1], 1); g.fillRect(-640, -480, 1664, 670); g.fillStyle(sky[1], 1); g.fillRect(-640, 190, 1664, 600); }
     if (!window.HD2D?.enabled){   // en 2.5D el escenario 3D ya pone el suelo y las sombras
       g.fillStyle(0x000000, .18); g.fillRect(0, 190, VW, 4);
@@ -471,6 +474,6 @@ setInterval(() => { const w = game.scene.getScene('World'); if (G && w && !w.bus
 new ResizeObserver(() => { if (!fitView()) return; game.scale.setGameSize(VW, VH);
   const w = game.scene.getScene('World'), b = game.scene.getScene('Battle');
   if (w?.map && w.sys.settings.active) w.fitCam();
-  if (b?.sys.settings.active && !window.HD2D?.enabled) b.cameras.main.centerOn(192, VW / VH > 1.5 ? 168 : 144);
+  if (b?.sys.settings.active && !window.HD2D?.enabled) b.cameras.main.centerOn(192, battleCY());
   window.HD2D?.resize?.(); }).observe(document.getElementById('wrap'));
 window.__ML = { get G(){ return G; }, press, game, save };   // gancho para las pruebas automáticas

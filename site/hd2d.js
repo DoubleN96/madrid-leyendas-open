@@ -1761,7 +1761,7 @@ function battleCam2D(){   // reloj real: los planos duran lo mismo aunque el ren
   const B = battle.B, cam = B?.cameras?.main; if (!cam || !B.sys?.isActive?.()) return;
   const now = performance.now() / 1000; battle.w0 ??= now; const t = now - battle.w0, dt = Math.min(.25, now - (battle.wl ?? now)); battle.wl = now;
   const cy0 = stageCY(), tall = typeof VW === 'number' && VH / VW > 1.15, n = (B.enemies || []).filter(o => o.active && o.visible).length;
-  const zb = tall ? (n > 3 ? 1.12 : 1.4) : 1, cyb = tall ? 202 : cy0;   // R2: en vertical el grupo se acerca y queda sobre la ventana de mensajes (no flota en medio de adoquines)
+  const zb = tall ? (n > 3 ? 1.12 : n === 3 ? 1.25 : 1.4) : 1, cyb = tall ? battleCY(zb) : cy0;   // en vertical el grupo se acerca y sube a la franja libre entre las fichas y las órdenes (game.js)
   let z = zb, cx = 192, cy = cyb;
   if (t < 1.6){ const e = easeIO(clamp((t - .25) / 1.35, 0, 1)); z = lerp(zb + (front ? .35 : .6) * groupZoom(), zb, e); cx = lerp(front ? 192 : 268, 192, e); cy = lerp(cyb + 12, cyb, e); }   // entrada: plano del rival
   const f = battle.focus;

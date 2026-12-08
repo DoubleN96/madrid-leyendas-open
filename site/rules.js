@@ -595,3 +595,14 @@ function mechRound(B){
   B.bossHit = false; B.dmgBy = {}; B.topHit = 0; B.improvised = false;
   return ev;
 }
+// cursor de un menú en rejilla de c columnas (se dibuja por filas): ↓/↑ = misma columna, fila siguiente/anterior (da la vuelta);
+// ←/→ = dentro de la fila (da la vuelta sin saltar de fila). Con c = 1, ←/→ no mueven.
+function gridMove(sel, k, c, n){
+  const col = sel % c, row0 = sel - col, rowEnd = Math.min(row0 + c, n) - 1;
+  if (k === 'down') return sel + c < n ? sel + c : col;
+  if (k === 'up') return sel - c >= 0 ? sel - c : col + c * Math.floor((n - 1 - col) / c);
+  if (c === 1) return sel;
+  if (k === 'right') return sel < rowEnd ? sel + 1 : row0;
+  if (k === 'left') return sel > row0 ? sel - 1 : rowEnd;
+  return sel;
+}
