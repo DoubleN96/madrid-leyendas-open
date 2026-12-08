@@ -12,6 +12,9 @@ Bibliotecas de terceros (incluidas localmente, sin CDN en tiempo de ejecución)
 - three.js r170 — https://threejs.org — Licencia MIT. Copyright © 2010-2024 three.js authors — site/vendor/three/
   (build/three.module.min.js y los addons usados: EffectComposer, RenderPass, ShaderPass, UnrealBloomPass,
   GTAOPass, OutputPass, FXAA, SimplexNoise, BufferGeometryUtils)
+- Efectos de combate en píxel (vendor/pixelfx, pfx.js): pixelfx de Patch (patch-gg) — https://github.com/patch-gg/pixelfx
+  Licencia MIT, Copyright (c) 2026 Patch y (c) 2026 Hugo Duprez (ver vendor/pixelfx/LICENSE y NOTICE.md).
+  Método y parte del código: Hugo Duprez / Sprite Fusion — https://www.spritefusion.com/pixel-art-vfx
 
 Tipografía
 ----------

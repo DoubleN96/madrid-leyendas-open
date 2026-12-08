@@ -358,7 +358,7 @@ function cast(B, a, id, target, ev){
     else if (s.kind === 'revive'){ if (t.hp > 0){ ev.push({ t:'msg', text:'No tendría ningún efecto.' }); continue; } t.hp = Math.max(1, Math.round(t.max.hp * s.power)); ev.push({ t:'revive', who:t, n:t.hp }, { t:'msg', text:`¡${t.name} vuelve a la pelea!` }); }
     else if (s.kind === 'cure'){ const had = Object.keys(t.st).length; t.st = {}; ev.push({ t:'msg', text:had ? `${t.name} se recupera del todo.` : 'No tenía nada que curar.' }); }
     else if (s.kind === 'buff' || s.kind === 'debuff'){ if (t.hp <= 0) continue; t.buff[s.stat] = Math.max(-.5, Math.min(BUFF_CAP, (t.buff[s.stat] || 0) + s.amt));
-      ev.push({ t:'msg', text:`${s.amt > 0 ? 'Sube' : 'Baja'} la ${STAT_NAME[s.stat]} de ${t.name}.` }); }
+      ev.push({ t:'stat', who:t, up:s.amt > 0 }, { t:'msg', text:`${s.amt > 0 ? 'Sube' : 'Baja'} la ${STAT_NAME[s.stat]} de ${t.name}.` }); }
     else if (s.kind === 'status'){ if (RNG() < s.chance) inflict(B, t, s.status, ev); else ev.push({ t:'msg', text:`${t.name} no cae en la trampa.` }); }
     else if (s.kind === 'mag'){ const r = magical(a, t, s.power, s.elem); hurt(B, t, r.n, ev, { mult:r.mult, elem:s.elem }); if (r.mult > 1) ev.push({ t:'msg', text:'¡Le duele de verdad!' }); }
     else if (s.kind === 'phys' || s.kind === 'random'){

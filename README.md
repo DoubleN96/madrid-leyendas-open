@@ -57,6 +57,25 @@ Lee [**docs/METODOLOGIA.md**](docs/METODOLOGIA.md): cómo conectar cada CLI, el 
 (`tools/guion-src/`), cómo diseñar mapas (`site/maps.js`), cómo crear personajes (hoja de sprites o recoloreado) y cómo
 publicarlo en una tarde.
 
+### 💥 Efectos de combate con pixelfx
+
+Los golpes, críticos, estados, curaciones y muertes se pintan **en vivo** con [pixelfx](https://github.com/patch-gg/pixelfx)
+(MIT, de Patch, con el método de Hugo Duprez / Sprite Fusion): cada efecto es código, se recolorea con la paleta de su
+tipo (`TYPE_COLOR`) y se dibuja en un único fotograma del escenario a píxel 1:1. Cada tipo tiene el suyo (HUMO → columna
+de fuego, RED → rayo, TÓXICO → ácido…), y al morir el bicho se desintegra con sus propios píxeles.
+
+- `site/pfx.js`: la tabla tipo ↔ efecto y el bucle de dibujado; `site/vendor/pixelfx/`: solo los efectos usados.
+- `site/vfx.js`: partículas cuadradas, destello blanco y `VFX.fx(escena, CLAVE, sprite)` para lanzarlos desde el combate.
+- Preajustes gráficos: Alto 30 fps y 8 efectos a la vez, Medio 21/5, Bajo/Clásico 12/3.
+
+### 🎨 Cómo crear tu propio efecto con la skill
+
+En `.claude/skills/pixelfx/` va la skill de Claude Code. Pídele algo como «un golpe de hielo para el tipo X» y sigue la
+vuelta **borrador → render → mirar → corregir**: clona pixelfx al lado, renderiza la hoja de contactos con la paleta de
+tu tipo, añade una fila a `FX` en `site/pfx.js`, ejecuta `node tools/vendor-pixelfx.mjs ../pixelfx` y compruébalo con
+`node tests/vfx-shots.mjs shots-vfx bajo`. Paso a paso en [**docs/METODO-VFX.md**](docs/METODO-VFX.md); licencias en
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 ## 🚀 Empezar
 
 ```bash
@@ -105,5 +124,5 @@ npm install && npm run serve   # open http://localhost:8080
 ## 📜 Licences
 
 Code: **MIT** ([LICENSE](LICENSE)). Original images, music and text: **CC BY 4.0** ([LICENSE-ASSETS.md](LICENSE-ASSETS.md)); the
-art and music are AI-generated, see the notes there. Phaser, three.js (MIT), Kenney and Poly Haven (CC0), Pixelify Sans (OFL): see
+art and music are AI-generated, see the notes there. Phaser, three.js, pixelfx (MIT, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)), Kenney and Poly Haven (CC0), Pixelify Sans (OFL): see
 [site/CREDITOS.txt](site/CREDITOS.txt).

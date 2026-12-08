@@ -4,7 +4,7 @@
 //  contra grupos de 1–5 bichos. Las reglas están en rules.js; aquí solo
 //  se piden órdenes y se pintan los eventos que devuelve act().
 // =====================================================================
-const FEEL = { stop:60, stopHeavy:100, line:650 };   // pausa de impacto y lectura de cada línea (ms)
+const FEEL = { stop:60, stopHeavy:70, line:650 };   // pausa de impacto y lectura de cada línea (ms)
 const activeTeam = () => (G?.heroes || []).slice(0, 4);   // hd2d.js lo usa para los que siguen al líder
 function healAll(){ for (const h of G.heroes) healHero(h); }
 const ST_TAG = { sleep:'DOR', poison:'VEN', para:'PAR', conf:'CON', mute:'MUD' };
@@ -128,16 +128,16 @@ async function cameo(Bs, B, h){
 }
 async function hitStop(B, ms){ B.tweens.timeScale = .02; await wait(ms / speed()); B.tweens.timeScale = speed(); }
 async function enemyHurt(B, s, dmg, mult, crit){
-  dnum(B, s.x, s.y - s.displayHeight * .55, dmg, crit ? 'crit' : mult > 1 ? 'weak' : mult < 1 ? 'res' : '');
-  if (s.hum) s.setTintFill(0xffffff); else s.setFrame(23);
+  if (!(crit && VFX.fx(B, 'CRITNUM', s, { text:dmg + '!' }))) dnum(B, s.x, s.y - s.displayHeight * .55, dmg, crit ? 'crit' : mult > 1 ? 'weak' : mult < 1 ? 'res' : '');   // crítico: cifra pixelfx
+  if (s.hum) s.setTintFill(0xffffff); else { s.setFrame(23); VFX.white(B, s); }
   sfx(crit ? 'crit' : 'hit'); B.cameras.main.shake(crit ? 160 : 110, crit ? .012 : .007); if (crit) B.cameras.main.flash(90, 255, 240, 200);
   await hitStop(B, crit ? FEEL.stopHeavy : FEEL.stop);
   await new Promise(r => B.tweens.add({ targets:s, x:{ from:s.bx - 5, to:s.bx }, duration:45, repeat:2, yoyo:true, onComplete:r })); s.x = s.bx;   // posición base ABSOLUTA: el temblor nunca acumula deriva
   if (s.hum) s.clearTint(); else s.setFrame(16);
 }
 async function enemyFaint(B, s){
-  sfx('faint'); s.idleT?.remove(); s.sway?.stop(); s.setAngle(0); s.setTintFill(0xb070ff);
-  await new Promise(r => B.tweens.add({ targets:[s, s.shadow], alpha:0, scaleY:s.base * .2, duration:420, ease:'Cubic.in', onComplete:r }));
+  sfx('faint'); s.idleT?.remove(); s.sway?.stop(); s.setAngle(0); s.clearTint();
+  await VFX.death(B, s);   // se rompe en bloques de píxel (vfx.js)
 }
 async function enemyLunge(B, s){
   if (!s.hum) s.setFrame(22); B.children.bringToTop(s);
@@ -189,12 +189,15 @@ async function play(Bs, B, evs){
         if (e.elem && e.mult && e.mult !== 1 && e.who.sp){ ((G.known ||= {})[e.who.sp] ||= {})[e.elem] = e.mult > 1 ? 1 : -1; foeList(B); }
         if (!(e.elem || curElem) && curHero) slash(Bs, s.x, s.y - s.displayHeight / 2, e.crit ? 'x' : SLASH[curHero] || 'cut');
         await window.HD2D?.vfx?.(Bs, e.elem || curElem || 'CASTIZO', { x:s.x, y:s.y - s.displayHeight / 2, spr:s }, e.mult || 1, !!e.crit);
+        VFX.burst(Bs, s.x, s.y - s.displayHeight / 2, e.elem || curElem || 'slash', (e.mult || 1) > 1 ? 1.5 : 1); if (e.crit) VFX.burst(Bs, s.x, s.y - s.displayHeight / 2, 'crit');
+        VFX.fx(Bs, e.elem || curElem || 'CASTIZO', s); if (e.crit) VFX.fx(Bs, 'CRIT', s);   // golpe pixelfx del tipo
         await enemyHurt(Bs, s, e.n, e.mult || 1, e.crit); }
-      else { if (!e.poison) window.HD2D?.vfx?.(Bs, e.elem || 'CASTIZO', { x:192, y:236, party:true }, 1, false); sfx(e.crit ? 'crit' : 'hit'); Bs.cameras.main.shake(150, .012); partyHud(B); panelFx(hi(e.who), 'hit', e.n, '#ff8a70'); await hitStop(Bs, FEEL.stop); }
+      else { if (!e.poison) window.HD2D?.vfx?.(Bs, e.elem || 'CASTIZO', { x:192, y:236, party:true }, 1, false); VFX.burst(Bs, 192, 236, e.poison ? 'st_poison' : e.elem || 'slash', .7); if (!e.poison) VFX.fx(Bs, e.elem || 'CASTIZO', { x:192, y:256 }); sfx(e.crit ? 'crit' : 'hit'); Bs.cameras.main.shake(150, .012); partyHud(B); panelFx(hi(e.who), 'hit', e.n, '#ff8a70'); await hitStop(Bs, FEEL.stop); }
       continue; }
-    if (e.t === 'miss'){ sfx('miss'); if (e.who.side === 'hero') panelFx(hi(e.who), 'act'); continue; }
-    if (e.t === 'heal' || e.t === 'revive' || e.t === 'mpup'){ sfx('heal');
-      if (e.who.side === 'hero'){ partyHud(B); panelFx(hi(e.who), 'heal', '+' + e.n, e.t === 'mpup' ? '#7ac8ff' : '#7dffa0'); } else dnum(Bs, spr(e.who).x, spr(e.who).y - spr(e.who).displayHeight * .55, '+' + e.n, 'heal');
+    if (e.t === 'miss'){ sfx('miss'); if (e.who.side === 'hero') panelFx(hi(e.who), 'act', '¡Fallo!', '#c8d0e0'); else { const s = spr(e.who); if (s) dnum(Bs, s.x, s.y - s.displayHeight * .55, '¡Fallo!', 'res'); } continue; }
+    if (e.t === 'stat'){ sfx(e.up ? 'buff' : 'status'); const s = spr(e.who); VFX.burst(Bs, s ? s.x : 96 + hi(e.who) * 64, s ? s.y - 8 : 250, e.up ? 'up' : 'down'); if (!s) panelFx(hi(e.who), e.up ? 'heal' : 'hit'); await wait(200 / speed()); continue; }
+    if (e.t === 'heal' || e.t === 'revive' || e.t === 'mpup'){ sfx('heal'); if (e.t !== 'mpup'){ const s = spr(e.who); VFX.fx(Bs, e.t === 'revive' ? 'REVIVE' : 'HEAL', s || { x:96 + hi(e.who) * 64, y:262 }); VFX.burst(Bs, s ? s.x : 96 + hi(e.who) * 64, s ? s.y - 10 : 250, e.t === 'revive' ? 'revive' : 'heal'); }
+      if (e.who.side === 'hero'){ partyHud(B); panelFx(hi(e.who), 'heal', '+' + e.n, e.t === 'mpup' ? '#7ac8ff' : e.t === 'revive' ? '#ffd040' : '#7dffa0'); } else dnum(Bs, spr(e.who).x, spr(e.who).y - spr(e.who).displayHeight * .55, '+' + e.n, e.t === 'revive' ? 'rev' : 'heal');
       await wait(250 / speed()); continue; }
     if (e.t === 'ko'){ if (e.who.side === 'foe'){ await enemyFaint(Bs, spr(e.who)); G.defeated[e.who.sp || e.who.boss] = (G.defeated[e.who.sp || e.who.boss] || 0) + 1; countDefeat(e.who.sp); foeList(B); foeIcons(Bs, B); await bsay(`¡${e.who.name} queda fuera de combate!`); }
       else { partyHud(B); sfx('faint'); await bsay(`¡${e.who.name} cae redondo!`); } continue; }
@@ -202,7 +205,7 @@ async function play(Bs, B, evs){
         Bs.cameras.main.shake(260, .02); Bs.cameras.main.flash(120, 255, 210, 90); s.setTintFill?.(0xffe08a); setTimeout(() => s.clearTint?.(), 140);
         dnum(Bs, s.x, s.y - s.displayHeight - 14, '¡RUPTURA!', 'crit'); sfx('hit'); await wait(380 / speed()); } continue; }
     if (e.t === 'tension'){ sfx('buff'); partyHud(B); panelFx(hi(e.who) < 0 ? 0 : hi(e.who), 'heal', '⚡' + e.n, '#ffd24a'); const pm = $('pty')?.children[hi(e.who)]; if (pm) pm.dataset.tn = e.n; await wait(300 / speed()); continue; }
-    if (e.t === 'status'){ sfx('status'); partyHud(B); foeIcons(Bs, B); continue; }
+    if (e.t === 'status'){ sfx('status'); { const s = spr(e.who); { const k = String(e.st).toUpperCase(), head = k === 'SLEEP' || k === 'CONF'; VFX.fx(Bs, 'ST_' + k, s || { x:96 + hi(e.who) * 64, y:262 }); VFX.burst(Bs, s ? s.x : 96 + hi(e.who) * 64, s ? (head ? s.y - s.displayHeight : s.y - s.displayHeight / 2) : 250, 'st_' + String(e.st).toLowerCase()); } } partyHud(B); foeIcons(Bs, B); continue; }
     if (e.t === 'run'){ const s = spr(e.who); if (s){ sfx('bump'); await new Promise(r => Bs.tweens.add({ targets:[s, s.shadow], x:'+=90', alpha:0, duration:380, ease:'Cubic.in', onComplete:r })); foeList(B); } continue; }
     if (e.t === 'summon'){ placeEnemies(Bs, live(B.foes)); G.seen[e.who.sp] = 1; sfx('enc'); await wait(300 / speed()); continue; }
     if (e.t === 'tax'){ G.money = Math.max(0, G.money - e.n); sfx('bump'); continue; }
